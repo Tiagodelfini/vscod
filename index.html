@@ -1364,7 +1364,14 @@
                   <button class="btn-azul" onclick="agregarMaestro()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar maestro</button>
         </div>
         <div class="card">
-          <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i>Lista de maestros</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+            <div class="card-title" style="margin-bottom:0"><i class="ti ti-users" aria-hidden="true"></i>Lista de maestros</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button class="btn-edit" onclick="exportarMaestros()" title="Descargar copia de seguridad"><i class="ti ti-download" aria-hidden="true"></i> Exportar</button>
+              <button class="btn-edit" onclick="document.getElementById('input-importar-maestros').click()" title="Restaurar desde un archivo"><i class="ti ti-upload" aria-hidden="true"></i> Importar</button>
+              <input type="file" id="input-importar-maestros" accept="application/json" style="display:none" onchange="importarMaestros(event)" />
+            </div>
+          </div>
           <div class="tabla-wrap" id="tabla-maestros"></div>
         </div>
         </div>
@@ -1425,9 +1432,14 @@
         <button class="btn-azul" onclick="agregarAlumno()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar alumno</button>
       </div>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
           <div class="card-title" style="margin-bottom:0"><i class="ti ti-list" aria-hidden="true"></i>Lista de alumnos</div>
-          <span style="font-size:12px;color:var(--muted)" id="count-alumnos">0 alumnos</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-size:12px;color:var(--muted)" id="count-alumnos">0 alumnos</span>
+            <button class="btn-edit" onclick="exportarAlumnos()" title="Descargar copia de seguridad"><i class="ti ti-download" aria-hidden="true"></i> Exportar</button>
+            <button class="btn-edit" onclick="document.getElementById('input-importar-alumnos').click()" title="Restaurar desde un archivo"><i class="ti ti-upload" aria-hidden="true"></i> Importar</button>
+            <input type="file" id="input-importar-alumnos" accept="application/json" style="display:none" onchange="importarAlumnos(event)" />
+          </div>
         </div>
         <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap" id="filtros-alumnos">
           <select class="fg-select" id="filtro-sede" onchange="renderTablaAlumnos()" style="max-width:180px">
@@ -1625,6 +1637,115 @@ let charts = {}
 function guardarEnLocalStorage() {
   localStorage.setItem('alumnos',     JSON.stringify(alumnos))
   localStorage.setItem('asistencias', JSON.stringify(asistencias))
+}
+
+/* ══════════════════════════════════════
+   EXPORTAR / IMPORTAR — ALUMNOS + ASISTENCIAS
+══════════════════════════════════════ */
+function exportarAlumnos(){
+  const payload = {
+    tipo: 'backup-alumnos',
+    fecha: new Date().toISOString(),
+    alumnos,
+    asistencias
+  }
+  descargarJSON(payload, `alumnos_asistencias_${new Date().toISOString().split('T')[0]}.json`)
+}
+
+function importarAlumnos(event){
+  const file = event.target.files[0]
+  if(!file) return
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    try{
+      const data = JSON.parse(e.target.result)
+      if(!data || !Array.isArray(data.alumnos) || !Array.isArray(data.asistencias)){
+        alert('El archivo no tiene el formato esperado (debe incluir "alumnos" y "asistencias").')
+        return
+      }
+      const accion = confirm(
+        `Se encontraron ${data.alumnos.length} alumnos y ${data.asistencias.length} registros de asistencia.\n\n`+
+        `Aceptar = REEMPLAZAR los datos actuales por los del archivo.\n`+
+        `Cancelar = FUSIONAR (agregar lo nuevo sin borrar lo existente).`
+      )
+      if(accion){
+        alumnos = data.alumnos
+        asistencias = data.asistencias
+      } else {
+        const idsExistentes = new Set(alumnos.map(a=>a.id))
+        data.alumnos.forEach(a=>{ if(!idsExistentes.has(a.id)) alumnos.push(a) })
+        const claveAsist = a => `${a.alumnoId}|${a.fecha}|${a.salon}`
+        const existentesAsist = new Set(asistencias.map(claveAsist))
+        data.asistencias.forEach(a=>{ if(!existentesAsist.has(claveAsist(a))) asistencias.push(a) })
+      }
+      guardarEnLocalStorage()
+      renderTodo()
+      if(esAdmin) setTimeout(renderGraficos,50)
+      alert('Importación completada correctamente.')
+    }catch(err){
+      alert('No se pudo leer el archivo. Verificá que sea un JSON válido exportado desde esta misma app.')
+    }
+    event.target.value = ''
+  }
+  reader.readAsText(file)
+}
+
+/* ══════════════════════════════════════
+   EXPORTAR / IMPORTAR — MAESTROS
+══════════════════════════════════════ */
+function exportarMaestros(){
+  const payload = {
+    tipo: 'backup-maestros',
+    fecha: new Date().toISOString(),
+    maestros: MAESTROS
+  }
+  descargarJSON(payload, `maestros_${new Date().toISOString().split('T')[0]}.json`)
+}
+
+function importarMaestros(event){
+  const file = event.target.files[0]
+  if(!file) return
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    try{
+      const data = JSON.parse(e.target.result)
+      if(!data || typeof data.maestros !== 'object' || Array.isArray(data.maestros)){
+        alert('El archivo no tiene el formato esperado (debe incluir "maestros").')
+        return
+      }
+      const accion = confirm(
+        `Se encontraron ${Object.keys(data.maestros).length} maestros en el archivo.\n\n`+
+        `Aceptar = REEMPLAZAR la lista actual por la del archivo.\n`+
+        `Cancelar = FUSIONAR (agregar/actualizar sin borrar los existentes).`
+      )
+      if(accion){
+        MAESTROS = data.maestros
+      } else {
+        Object.assign(MAESTROS, data.maestros)
+      }
+      renderMaestros()
+      alert('Importación completada correctamente.')
+    }catch(err){
+      alert('No se pudo leer el archivo. Verificá que sea un JSON válido exportado desde esta misma app.')
+    }
+    event.target.value = ''
+  }
+  reader.readAsText(file)
+}
+
+/* ══════════════════════════════════════
+   HELPER COMÚN DE DESCARGA
+══════════════════════════════════════ */
+function descargarJSON(objeto, nombreArchivo){
+  const blob = new Blob([JSON.stringify(objeto, null, 2)], {type:'application/json'})
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = nombreArchivo
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
 }
 
 document.getElementById('asist-fecha').value = new Date().toISOString().split('T')[0]
