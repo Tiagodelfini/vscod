@@ -165,12 +165,16 @@
       font-family: 'Segoe UI', sans-serif;
       background: #eaeaea;
       min-height: 100vh;
+      transition: background-color .2s, color .2s;
     }
 
     :root {
       --azul: #1a2a4a;
       --borde: #e0e0e0;
       --muted: #666;
+      --fondo: #eaeaea;
+      --superficie: #fff;
+      --texto: #111;
     }
 
     /* ══════════════════════════════
@@ -229,6 +233,90 @@
       color: rgba(255,255,255,0.6);
       font-size: 14px;
     }
+
+    .btn-tema {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 38px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      transition: background .15s;
+    }
+    .btn-tema:hover { background: rgba(255,255,255,0.2); }
+    .topbar-acciones { display: flex; align-items: center; gap: 8px; }
+
+    body.tema-oscuro {
+      --borde: #3a4658;
+      --muted: #aeb8c7;
+      --fondo: #121821;
+      --superficie: #1d2735;
+      --texto: #f2f5f8;
+      background: var(--fondo);
+      color: var(--texto);
+    }
+    body.tema-oscuro .card,
+    body.tema-oscuro .card-azul,
+    body.tema-oscuro .maestro-card,
+    body.tema-oscuro .mapa-card,
+    body.tema-oscuro .producto-card,
+    body.tema-oscuro .sede-card,
+    body.tema-oscuro .login-card,
+    body.tema-oscuro .chart-card,
+    body.tema-oscuro .faq-item { background: var(--superficie); }
+    body.tema-oscuro .card-title,
+    body.tema-oscuro .sede-nombre,
+    body.tema-oscuro .m-nombre,
+    body.tema-oscuro .producto-info h3,
+    body.tema-oscuro .fila .strong,
+    body.tema-oscuro .sc-valor,
+    body.tema-oscuro .faq-pregunta,
+    body.tema-oscuro .salon-toggle,
+    body.tema-oscuro .sede-toggle .sede-nombre { color: var(--texto); }
+    body.tema-oscuro .fg-input,
+    body.tema-oscuro .fg-select,
+    body.tema-oscuro .fi,
+    body.tema-oscuro .btn-p,
+    body.tema-oscuro .btn-a,
+    body.tema-oscuro .btn-cancelar { background: #17202d; color: var(--texto); }
+    body.tema-oscuro tbody td { color: var(--texto); border-bottom-color: #2b3544; }
+    body.tema-oscuro thead th { border-bottom-color: #3a4658; }
+    body.tema-oscuro tbody tr:hover td,
+    body.tema-oscuro .sede-toggle:hover,
+    body.tema-oscuro .salon-toggle:hover,
+    body.tema-oscuro .faq-pregunta:hover { background: #263345; }
+    body.tema-oscuro .fila,
+    body.tema-oscuro .asist-row,
+    body.tema-oscuro .logro-item,
+    body.tema-oscuro .m-divider,
+    body.tema-oscuro .producto-pie { border-color: #2b3544; }
+    body.tema-oscuro .sede-salones,
+    body.tema-oscuro .faq-respuesta { background: #17202d; }
+    body.tema-oscuro .salon-horarios { background: #1d2735; }
+    body.tema-oscuro .faq-respuesta p,
+    body.tema-oscuro .map-link,
+    body.tema-oscuro .cinta { color: var(--muted); }
+    body.tema-oscuro .producto-foto,
+    body.tema-oscuro .tienda-img { background: #17202d; }
+    body.tema-oscuro .producto-talle,
+    body.tema-oscuro .sede-pill { background: #2b3544; color: #dbe3ed; }
+    body.tema-oscuro .prog-bar { background: #2b3544; }
+    body.tema-oscuro .btn-edit:hover { border-color: #7db1e8; color: #a9ccf1; }
+    body.tema-oscuro #modal-login-flotante .login-card,
+    body.tema-oscuro #modal-login-flotante input { background: var(--superficie) !important; color: var(--texto) !important; }
+    body.tema-oscuro #modal-login-flotante input { border-color: var(--borde) !important; }
+    body.tema-oscuro #modal-login-flotante [style*="color:#111"],
+    body.tema-oscuro #modal-login-flotante [style*="color: #111"] { color: var(--texto) !important; }
+    body.tema-oscuro [style*="color:#111"],
+    body.tema-oscuro [style*="color: #111"] { color: var(--texto) !important; }
+    body.tema-oscuro [style*="background:#f5f5f5"] { background: #263345 !important; }
 
     /* Escudo de la escuela */
     .logo-escudo {
@@ -738,6 +826,7 @@
       .hero-banner .h-emoji { font-size: 36px; }
       .sidebar { width: 78%; }
       .topbar { padding: 0 16px; }
+      .topbar-acciones { gap: 4px; }
       .topbar-logo .sub { display: none; }
     }
 
@@ -926,15 +1015,20 @@
       </div>
     </div>
     <span class="topbar-seccion" id="topbarSeccion">Nuestras Sedes</span>
-    <button id="btn-acceso-menu" onclick="irALogin()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-        <i class="ti ti-lock"></i> Acceder
+    <div class="topbar-acciones">
+      <button class="btn-tema" id="btn-tema" onclick="toggleTema()" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+        <i class="ti ti-moon" aria-hidden="true"></i>
       </button>
-    <button id="btn-gestion-top" onclick="volverAGestion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-        <i class="ti ti-layout-dashboard"></i> Gestión
-      </button>
-    <button id="btn-salir-top" onclick="cerrarSesion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-        <i class="ti ti-logout"></i> Salir
-      </button>
+      <button id="btn-acceso-menu" onclick="irALogin()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
+          <i class="ti ti-lock"></i> Acceder
+        </button>
+      <button id="btn-gestion-top" onclick="volverAGestion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
+          <i class="ti ti-layout-dashboard"></i> Gestión
+        </button>
+      <button id="btn-salir-top" onclick="cerrarSesion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
+          <i class="ti ti-logout"></i> Salir
+        </button>
+    </div>
   </div>
 
   <div class="contenido">
@@ -1631,6 +1725,29 @@
 
 
   <script>
+
+function actualizarControlTema() {
+  const oscuro = document.body.classList.contains('tema-oscuro')
+  const boton = document.getElementById('btn-tema')
+  if (!boton) return
+  boton.innerHTML = `<i class="ti ti-${oscuro ? 'sun' : 'moon'}" aria-hidden="true"></i>`
+  boton.setAttribute('aria-label', oscuro ? 'Activar modo claro' : 'Activar modo oscuro')
+  boton.title = oscuro ? 'Activar modo claro' : 'Activar modo oscuro'
+}
+
+function aplicarTema(oscuro) {
+  document.body.classList.toggle('tema-oscuro', oscuro)
+  localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro')
+  actualizarControlTema()
+}
+
+function toggleTema() {
+  aplicarTema(!document.body.classList.contains('tema-oscuro'))
+}
+
+function iniciarTema() {
+  aplicarTema(localStorage.getItem('tema') === 'oscuro')
+}
 
 /* ══════════════════════════════════════
    DATOS INICIALES
@@ -2535,6 +2652,7 @@ function renderLogros(){
     /* ══════════════════════════════════════
        INICIALIZACIÓN DEL CONTENIDO PÚBLICO
     ══════════════════════════════════════ */
+    iniciarTema();
     renderHorarios();
 
   </script>
