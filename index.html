@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -6,756 +6,7 @@
   <title>Escuela Chuk hak san</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-
-    .screen{display:none}.screen.visible{display:block}
-
-    /* ── LOGIN ── */
-    .login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-    .login-card{background:white;border:1px solid var(--borde);border-radius:16px;padding:2.5rem 2rem;width:100%;max-width:380px}
-    .login-logo{text-align:center;margin-bottom:1.5rem}
-    .login-logo .emoji{font-size:48px;display:block;margin-bottom:8px}
-    .login-logo h1{font-size:20px;font-weight:700;color:#111}
-    .login-logo p{font-size:13px;color:var(--muted);margin-top:4px}
-    .form-row{margin-bottom:14px}
-    .form-row label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-    .fi{width:100%;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;font-size:14px;font-family:'Segoe UI',sans-serif;background:white;color:#111;outline:none;transition:border-color .15s}
-    .fi:focus{border-color:var(--azul)}
-    .pass-wrap{position:relative}
-    .pass-wrap .fi{padding-right:42px}
-    .btn-ojo{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px}
-    .btn-login{width:100%;padding:12px;background:var(--azul);color:white;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'Segoe UI',sans-serif;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px}
-    .btn-login:hover{background:var(--azul2)}
-    .err-msg{font-size:12px;color:var(--rojo);text-align:center;min-height:20px;margin-bottom:8px}
-    .hint{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.7}
-
-    /* ── LAYOUT APP ── */
-    .app-wrap{max-width:1060px;margin:0 auto;padding:20px 24px}
-
-    /* topbar */
-    .topbar{background:var(--azul);border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:58px;margin-bottom:20px}
-    .topbar-left{display:flex;align-items:center;gap:12px}
-    .topbar-emoji{font-size:24px}
-    .topbar-nombre{color:white;font-size:15px;font-weight:700}
-    .topbar-rol{color:rgba(255,255,255,.5);font-size:12px}
-    .admin-badge{font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(255,215,0,.2);color:#FFD700;font-weight:700;border:1px solid rgba(255,215,0,.3);margin-left:6px;vertical-align:middle}
-    .btn-salir{background:rgba(255,255,255,.1);border:none;color:white;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Segoe UI',sans-serif}
-    .btn-salir:hover{background:rgba(255,255,255,.2)}
-
-    /* tabs */
-    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
-    .tab{padding:8px 16px;border-radius:999px;border:1px solid var(--borde);background:white;color:var(--muted);font-size:13px;font-family:'Segoe UI',sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .15s}
-    .tab i{font-size:16px}
-    .tab.activo{background:var(--azul);color:white;border-color:var(--azul)}
-    .tab:hover:not(.activo){border-color:var(--azul);color:var(--azul)}
-    .tab-content{display:none}.tab-content.visible{display:block}
-
-    /* stats */
-    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
-    .stat-card{background:white;border:1px solid var(--borde);border-radius:12px;padding:14px 16px}
-    .sc-label{font-size:12px;color:var(--muted);margin-bottom:4px}
-    .sc-valor{font-size:26px;font-weight:700;color:#111}
-    .sc-sub{font-size:11px;color:var(--muted);margin-top:2px}
-
-    /* cards */
-    .card{background:white;border:1px solid var(--borde);border-radius:14px;padding:20px;margin-bottom:16px}
-    .card-title{font-size:15px;font-weight:700;color:#111;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-    .card-title i{font-size:18px;color:var(--azul)}
-
-    /* form */
-    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
-    .fg-label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-    .fg-input,.fg-select{width:100%;padding:9px 11px;border:1px solid var(--borde);border-radius:9px;font-size:13px;font-family:'Segoe UI',sans-serif;background:white;color:#111;outline:none}
-    .fg-input:focus,.fg-select:focus{border-color:var(--azul)}
-
-    .btn-azul{padding:9px 18px;background:var(--azul);color:white;border:none;border-radius:9px;font-size:13px;font-family:'Segoe UI',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-    .btn-azul:hover{background:var(--azul2)}
-    .btn-verde{padding:9px 18px;background:#15803d;color:white;border:none;border-radius:9px;font-size:13px;font-family:'Segoe UI',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-    .btn-verde:hover{background:#166534}
-    .btn-rojo{padding:5px 10px;border:1px solid #fca5a5;color:var(--rojo);background:none;border-radius:7px;cursor:pointer;font-size:13px}
-    .btn-rojo:hover{background:#fef2f2}
-    .btn-edit{padding:5px 10px;border:1px solid var(--borde);color:var(--muted);background:none;border-radius:7px;cursor:pointer;font-size:13px}
-    .btn-edit:hover{border-color:var(--azul);color:var(--azul)}
-
-    /* tabla */
-    .tabla-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;font-size:13px}
-    thead th{text-align:left;padding:8px 10px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #eee}
-    tbody td{padding:10px;border-bottom:1px solid #f5f5f5;color:#111;vertical-align:middle}
-    tbody tr:last-child td{border-bottom:none}
-    tbody tr:hover td{background:#f9f9f9}
-
-    .avatar{width:32px;height:32px;border-radius:50%;background:#E6F1FB;color:#0C447C;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
-    .avatar.admin-av{background:#FAEEDA;color:#633806}
-
-    .cinta-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:600}
-    .cinta-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-
-    .rango-pill{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600}
-    .sede-pill{font-size:11px;padding:3px 9px;border-radius:999px;background:#f0f0f0;color:#444;font-weight:600}
-
-    /* asistencia */
-    .asist-controles{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
-    .asist-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f5f5}
-    .asist-row:last-child{border-bottom:none}
-    .asist-info{display:flex;align-items:center;gap:10px}
-    .asist-btns{display:flex;gap:6px}
-    .btn-p,.btn-a{width:38px;height:34px;border-radius:8px;border:1px solid var(--borde);background:white;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
-    .btn-p.sel{background:#dcfce7;border-color:#16a34a;color:#15803d}
-    .btn-a.sel{background:#fee2e2;border-color:#dc2626;color:#dc2626}
-
-    .prog-bar{width:100%;height:5px;background:#f0f0f0;border-radius:999px;overflow:hidden;margin-top:4px}
-    .prog-fill{height:100%;background:#185FA5;border-radius:999px}
-    .prog-label{font-size:11px;color:var(--muted);margin-top:2px}
-
-    /* logros */
-    .logro-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f5}
-    .logro-item:last-child{border-bottom:none}
-    .logro-icono{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-    .logro-icono.ok{background:#dcfce7;color:#15803d}
-    .logro-icono.no{background:#f5f5f5;color:#ccc}
-    .logro-texto{flex:1}
-    .logro-texto .nombre{font-size:13px;font-weight:700;color:#111}
-    .logro-texto .desc{font-size:12px;color:var(--muted);margin-top:2px}
-    .logro-estado{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:600}
-    .logro-estado.ok{background:#dcfce7;color:#15803d}
-    .logro-estado.no{background:#f5f5f5;color:#888}
-
-    /* historial */
-    .hist-fila{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
-    .hist-fila:last-child{border-bottom:none}
-
-    /* alerta */
-    .alerta{background:#dcfce7;color:#15803d;border:1px solid #86efac;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;display:none;margin-bottom:14px;align-items:center;gap:8px}
-    .alerta.visible{display:flex}
-
-    /* empty */
-    .empty-state{text-align:center;padding:2.5rem;color:var(--muted);font-size:14px}
-    .empty-state i{font-size:36px;display:block;margin-bottom:10px;opacity:.35}
-
-    /* gráfico */
-    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
-    .chart-card{background:white;border:1px solid var(--borde);border-radius:14px;padding:20px}
-    .chart-card h3{font-size:14px;font-weight:700;color:#111;margin-bottom:14px}
-
-    /* modal */
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
-    .modal-bg.visible{display:flex}
-    .modal{background:white;border-radius:16px;padding:24px;width:100%;max-width:420px}
-    .modal h3{font-size:16px;font-weight:700;margin-bottom:16px;color:#111}
-    .modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
-    .btn-cancelar{padding:9px 16px;border:1px solid var(--borde);background:white;color:var(--muted);border-radius:9px;font-size:13px;cursor:pointer;font-family:'Segoe UI',sans-serif}
-
-    @media(max-width:600px){
-      .app-wrap{padding:12px 14px}
-      .topbar{padding:0 14px}
-      .form-grid{grid-template-columns:1fr}
-      .chart-grid{grid-template-columns:1fr}
-    }
-
-
-
-
-
-    
-
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #eaeaea;
-      min-height: 100vh;
-    }
-
-    :root {
-      --azul: #1a2a4a;
-      --borde: #e0e0e0;
-      --muted: #666;
-    }
-
-    /* ══════════════════════════════
-       BARRA SUPERIOR
-    ══════════════════════════════ */
-    .topbar {
-      background: var(--azul);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 28px;
-      height: 60px;
-      position: sticky;
-      top: 0;
-      z-index: 200;
-    }
-
-    .topbar-izq {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* Botón hamburguesa */
-    .btn-ham {
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .btn-ham span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: white;
-      border-radius: 2px;
-      transition: all 0.25s ease;
-    }
-    .btn-ham.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .btn-ham.abierto span:nth-child(2) { opacity: 0; }
-    .btn-ham.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    .topbar-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .topbar-logo .nombre { color: white; font-size: 17px; font-weight: 600; }
-    .topbar-logo .sub { color: rgba(255,255,255,0.5); font-size: 11px; }
-
-    .topbar-seccion {
-      color: rgba(255,255,255,0.6);
-      font-size: 14px;
-    }
-
-    /* Escudo de la escuela */
-    .logo-escudo {
-      height: 38px;          
-      width: auto;           
-      object-fit: contain;   
-      margin-right: 4px;    
-      vertical-align: middle;
-    }
-
-    /* ══════════════════════════════
-       OVERLAY FONDO OSCURO
-    ══════════════════════════════ */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 300;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s;
-    }
-    .overlay.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* ══════════════════════════════
-       MODAL DE LOGIN — animación
-    ══════════════════════════════ */
-    #modal-login-flotante {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    #modal-login-flotante.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #modal-login-flotante .login-card {
-      transform: scale(0.75) translateY(30px);
-      opacity: 0;
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-    }
-    #modal-login-flotante.visible .login-card {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-    }
-
-    /* ══════════════════════════════
-       MENÚ LATERAL (SIDEBAR)
-    ══════════════════════════════ */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 280px;
-      background: var(--azul);
-      z-index: 400;
-      transform: translateX(-100%);
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-    .sidebar.visible { transform: translateX(0); }
-
-    .sidebar-head {
-      padding: 32px 22px 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .sidebar-head .s-titulo { color: white; font-size: 18px; font-weight: 700; margin-top: 10px; }
-    .sidebar-head .s-sub { color: rgba(255,255,255,0.45); font-size: 12px; margin-top: 3px; }
-
-    .sidebar-menu { flex: 1; padding: 10px 0; }
-
-    .menu-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 22px;
-      cursor: pointer;
-      border: none;
-      background: none;
-      width: 100%;
-      text-align: left;
-      color: rgba(255,255,255,0.65);
-      font-size: 15px;
-      font-family: 'Segoe UI', sans-serif;
-      border-left: 3px solid transparent;
-      transition: all 0.15s;
-    }
-    .menu-item i { font-size: 19px; flex-shrink: 0; }
-    .menu-item .chevron { margin-left: auto; font-size: 14px; opacity: 0.3; }
-    .menu-item:hover {
-      background: rgba(255,255,255,0.08);
-      color: white;
-      border-left-color: rgba(255,255,255,0.3);
-    }
-    .menu-item.activo {
-      background: rgba(255,255,255,0.13);
-      color: white;
-      border-left-color: white;
-      font-weight: 600;
-    }
-
-    .sidebar-foot {
-      padding: 12px 22px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      font-size: 11px;
-      color: rgba(255,255,255,0.3);
-    }
-
-    /* ══════════════════════════════
-       CONTENIDO PRINCIPAL
-    ══════════════════════════════ */
-    .contenido {
-      max-width: 1100px;
-      margin: 32px auto;
-      padding: 0 28px;
-    }
-
-    .section { display: none; }
-    .section.visible { display: block; }
-
-    /* Banner hero de cada sección */
-    .hero-banner {
-      background: var(--azul);
-      border-radius: 14px;
-      padding: 28px 32px;
-      color: white;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .hero-banner h2 { font-size: 24px; font-weight: 700; }
-    .hero-banner p { font-size: 14px; opacity: 0.65; margin-top: 5px; }
-    .hero-banner .h-emoji { font-size: 56px; opacity: 0.2; }
-
-    /* ══════════════════════════════
-       GRILLAS
-    ══════════════════════════════ */
-    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-
-    /* ══════════════════════════════
-       COMPONENTES
-    ══════════════════════════════ */
-
-    /* Tarjeta simple */
-    .card {
-      background: white;
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    /* Tarjeta con cabecera azul */
-    .card-azul { background: white; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
-    .card-azul .cabecera { background: var(--azul); color: white; padding: 12px 16px; font-size: 15px; font-weight: 600; }
-    .card-azul .cabecera small { display: block; font-size: 12px; opacity: 0.6; font-weight: 400; margin-top: 2px; }
-    .card-azul .cuerpo { padding: 4px 16px 12px; }
-
-    /* Fila de datos */
-    .fila {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px solid #f2f2f2;
-      font-size: 14px;
-    }
-    .fila:last-child { border-bottom: none; }
-    .fila .muted { color: var(--muted); }
-    .fila .strong { font-weight: 600; color: #111; }
-
-    /* Sedes */
-    .sede-icon { font-size: 30px; margin-bottom: 12px; }
-    .sede-nombre { font-size: 15px; font-weight: 700; color: #111; }
-    .sede-dir { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #E6F1FB;
-      color: #0C447C;
-      margin-top: 10px;
-      font-weight: 600;
-    }
-
-    /* Maestros */
-    .maestro-card {
-      background: white;
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .maestro-top { display: flex; align-items: center; gap: 14px; }
-    .avatar {
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      background: #E6F1FB;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px; font-weight: 700; color: #0C447C;
-      flex-shrink: 0;
-    }
-    .m-nombre { font-size: 15px; font-weight: 700; color: #111; }
-    .m-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .m-divider { border: none; border-top: 1px solid #f0f0f0; }
-    .m-detalle {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13px; color: var(--muted);
-    }
-    .m-detalle i { font-size: 15px; color: #bbb; }
-
-    /* Ubicación */
-    .mapa-card { background: white; border: 1px solid var(--borde); border-radius: 14px; padding: 20px; }
-    .mapa-card h3 { font-size: 15px; font-weight: 700; color: #111; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .mapa-dir { font-size: 13px; color: var(--muted); margin-bottom: 3px; line-height: 1.5; }
-    .map-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; padding: 6px 14px;
-      border-radius: 999px; border: 1px solid #ccc;
-      color: #555; text-decoration: none; margin-top: 10px;
-      transition: all 0.15s;
-    }
-    .map-link:hover { border-color: var(--azul); color: var(--azul); }
-
-    /* Cinturones */
-    .cinturones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-    .cinta {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12px; padding: 4px 11px;
-      border-radius: 999px; border: 1px solid #ddd; color: #555;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .dot-g { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
-
-    /* ── TIENDA DE INDUMENTARIA ── */
-    .tienda-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 15px;
-    }
-
-    .producto-card {
-      background: white; 
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .producto-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-    }
-
-    .producto-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--azul);
-      color: white;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: bold;
-      border-radius: 4px;
-      z-index: 1;
-    }
-
-    .producto-foto {
-      height: 160px;
-      background: #f5f5f5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 50px;
-    }
-
-    .producto-info {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .producto-info h3 {
-      font-size: 15px;
-      margin-bottom: 8px;
-      color: #111;
-    }
-
-    .producto-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 15px;
-      flex-grow: 1;
-    }
-
-    .producto-pie {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #f0f0f0;
-      padding-top: 10px;
-    }
-
-    .producto-precio {
-      font-size: 16px;
-      font-weight: bold;
-      color: #2e7d32;
-    }
-
-    .producto-talle {
-      font-size: 11px;
-      color: #666;
-      background: #f0f0f0;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    /* ── PREGUNTAS FRECUENTES (FAQ) ── */
-    .faq-contenedor {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 15px;
-    }
-    .faq-item {
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      background: white;
-      overflow: hidden;
-    }
-    .faq-pregunta {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 12px 15px;
-      text-align: left;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #333;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background 0.2s;
-    }
-    .faq-pregunta:hover { background: #f9f9f9; }
-    .faq-pregunta i { transition: transform 0.2s; font-size: 16px; color: var(--azul); }
-    .faq-respuesta {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.2s ease-out;
-      background: #fafafa;
-    }
-    .faq-respuesta p {
-      padding: 12px 15px;
-      font-size: 13px;
-      color: #555;
-      line-height: 1.5;
-    }
-    .faq-item.abierto .faq-respuesta { max-height: 200px; }
-    .faq-item.abierto .faq-pregunta i { transform: rotate(180deg); }
-
-    /* ══════════════════════════════
-       HORARIOS — acordeón sede + salón
-    ══════════════════════════════ */
-    @keyframes sedeAparece {
-      from { opacity: 0; transform: translateY(24px) scale(0.92); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* ══════════════════════════════
-       STAGGER GENÉRICO — se activa con
-       la clase .anim-stagger en la sección
-    ══════════════════════════════ */
-    .section.anim-stagger .card-azul,
-    .section.anim-stagger .maestro-card,
-    .section.anim-stagger .mapa-card,
-    .section.anim-stagger .producto-card {
-      opacity: 0;
-      animation: sedeAparece 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-    .section.anim-stagger .card-azul:nth-child(1),
-    .section.anim-stagger .maestro-card:nth-child(1),
-    .section.anim-stagger .mapa-card:nth-child(1),
-    .section.anim-stagger .producto-card:nth-child(1) { animation-delay: 0.00s }
-    .section.anim-stagger .card-azul:nth-child(2),
-    .section.anim-stagger .maestro-card:nth-child(2),
-    .section.anim-stagger .mapa-card:nth-child(2),
-    .section.anim-stagger .producto-card:nth-child(2) { animation-delay: 0.08s }
-    .section.anim-stagger .card-azul:nth-child(3),
-    .section.anim-stagger .maestro-card:nth-child(3),
-    .section.anim-stagger .mapa-card:nth-child(3),
-    .section.anim-stagger .producto-card:nth-child(3) { animation-delay: 0.16s }
-    .section.anim-stagger .card-azul:nth-child(4),
-    .section.anim-stagger .maestro-card:nth-child(4),
-    .section.anim-stagger .mapa-card:nth-child(4),
-    .section.anim-stagger .producto-card:nth-child(4) { animation-delay: 0.24s }
-    .section.anim-stagger .card-azul:nth-child(5),
-    .section.anim-stagger .maestro-card:nth-child(5),
-    .section.anim-stagger .mapa-card:nth-child(5),
-    .section.anim-stagger .producto-card:nth-child(5) { animation-delay: 0.32s }
-    .section.anim-stagger .card-azul:nth-child(6),
-    .section.anim-stagger .maestro-card:nth-child(6),
-    .section.anim-stagger .mapa-card:nth-child(6),
-    .section.anim-stagger .producto-card:nth-child(6) { animation-delay: 0.40s }
-    .section.anim-stagger .card-azul:nth-child(n+7),
-    .section.anim-stagger .maestro-card:nth-child(n+7),
-    .section.anim-stagger .mapa-card:nth-child(n+7),
-    .section.anim-stagger .producto-card:nth-child(n+7) { animation-delay: 0.48s }
-    .sede-card {
-      border: 1px solid #ddd;
-      border-radius: 12px;
-      background: white;
-      overflow: hidden;
-      transition: box-shadow .2s;
-      opacity: 0;
-      animation: sedeAparece 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-    .sede-card.abierta { box-shadow: 0 4px 18px rgba(0,0,0,.08); }
-    .sede-toggle {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 18px 16px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: inherit;
-    }
-    .sede-toggle:hover { background: #f9f9f9; }
-    .sede-toggle .sede-nombre { font-size: 15px; font-weight: 700; color: #222; display:flex; align-items:center; gap:8px }
-    .sede-toggle .sede-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .sede-toggle i.chev { transition: transform .2s; font-size: 18px; color: var(--azul); flex-shrink:0 }
-    .sede-card.abierta .sede-toggle i.chev { transform: rotate(180deg); }
-    .sede-salones {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .25s ease-out;
-      background: #fafafa;
-      border-top: 1px solid transparent;
-    }
-    .sede-card.abierta .sede-salones { max-height: 900px; border-top: 1px solid #eee; }
-    .salon-item { border-bottom: 1px solid #eee; }
-    .salon-item:last-child { border-bottom: none; }
-    .salon-toggle {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 12px 16px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #333;
-      font-family: inherit;
-    }
-    .salon-toggle:hover { background: #f1f1f1; }
-    .salon-toggle small { font-weight: 400; color: var(--muted); margin-left: 6px; }
-    .salon-toggle i.chev-s { transition: transform .2s; font-size: 15px; color: var(--azul); }
-    .salon-item.abierto .salon-toggle i.chev-s { transform: rotate(180deg); }
-    .salon-horarios {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .2s ease-out;
-      background: white;
-      padding: 0 16px;
-    }
-    .salon-item.abierto .salon-horarios { max-height: 300px; padding: 4px 16px 12px; }
-    .salon-horarios .fila { padding: 6px 0; border-bottom: 1px dashed #eee; }
-    .salon-horarios .fila:last-child { border-bottom: none; }
-
-    /* ══════════════════════════════
-       RESPONSIVE
-    ══════════════════════════════ */
-    @media (max-width: 900px) {
-      .grid4 { grid-template-columns: repeat(2, 1fr); }
-      .grid3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .contenido { padding: 0 14px; margin: 16px auto; }
-      .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
-      .hero-banner { padding: 20px; }
-      .hero-banner h2 { font-size: 20px; }
-      .hero-banner .h-emoji { font-size: 36px; }
-      .sidebar { width: 78%; }
-      .topbar { padding: 0 16px; }
-      .topbar-logo .sub { display: none; }
-    }
-
-/* Productos de la tienda */
-.tienda-img {
-  width: 100%;
-  height: 180px;       /* Altura fija para que todas las tarjetas midan lo mismo */
-  object-fit: contain; /* Evita que la foto se deforme o se estire */
-  background: #f5f5f5; /* Fondo gris claro por si la imagen tiene fondo transparente */
-  padding: 10px;       /* Margen interno para que el producto no toque los bordes */
-}
-
-
-
-
-
-
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -764,9 +15,9 @@
   <!-- Modal flotante de login -->
   <div id="modal-login-flotante" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px">
     <div class="login-card" style="background:white;border-radius:16px;padding:28px 24px;width:100%;max-width:360px;position:relative">
-      <button onclick="cerrarModalLogin()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#888">✕</button>
+      <button onclick="cerrarModalLogin()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#888">âœ•</button>
       <div style="text-align:center;margin-bottom:18px">
-        <div style="font-size:36px">🥋</div>
+        <div style="font-size:36px">ðŸ¥‹</div>
         <div style="font-size:16px;font-weight:700;color:#111;margin-top:6px">Acceso al Sistema</div>
         <div style="font-size:12px;color:#888;margin-top:3px">Solo para maestros registrados</div>
       </div>
@@ -775,9 +26,9 @@
         <input id="login-user" type="text" placeholder="tu.usuario" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:9px;font-size:14px;font-family:inherit;outline:none" />
       </div>
       <div style="margin-bottom:6px">
-        <label style="font-size:11px;color:#888;display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase">Contraseña</label>
+        <label style="font-size:11px;color:#888;display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase">ContraseÃ±a</label>
         <div style="position:relative">
-          <input id="login-pass" type="password" placeholder="••••••••" style="width:100%;padding:10px 42px 10px 12px;border:1px solid #ddd;border-radius:9px;font-size:14px;font-family:inherit;outline:none" />
+          <input id="login-pass" type="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" style="width:100%;padding:10px 42px 10px 12px;border:1px solid #ddd;border-radius:9px;font-size:14px;font-family:inherit;outline:none" />
           <button class="btn-ojo" onclick="togglePass()"><i id="ojo-icon" class="ti ti-eye"></i></button>
         </div>
       </div>
@@ -796,14 +47,14 @@
         <div><label class="fg-label">Sede</label>
           <select class="fg-select" id="edit-sede">
             <option value="Sede C.P">Sede Carlos Paz</option>
-            <option value="Sede Malagueño">Malagueño</option>
+            <option value="Sede MalagueÃ±o">MalagueÃ±o</option>
             <option value="Sede Tanti">Tanti</option>
             <option value="Sede Siquiman">Siquiman</option>
             <option value="Sede Bialet">Bialet Masse</option>
             <option value="Sede La Falda">La Falda</option>
           </select>
         </div>
-        <div><label class="fg-label">Cinturón</label>
+        <div><label class="fg-label">CinturÃ³n</label>
           <select class="fg-select" id="edit-cinturon">
             <option value="blanco">Blanco</option>
             <option value="puntaamarilla">Punta Amarilla</option>
@@ -819,7 +70,7 @@
           </select>
         </div>
         <div><label class="fg-label">Fecha ingreso</label><input class="fg-input" type="date" id="edit-fecha" /></div>
-        <div><label class="fg-label">Salón</label>
+        <div><label class="fg-label">SalÃ³n</label>
           <select class="fg-select" id="edit-salon">
 
              <option value="Las Ensenadas">Las Ensenadas</option>
@@ -828,7 +79,7 @@
               <option value="S.V Las Malvinas">Las Malvinas</option>
               <option value="Sol y Lago">Sol y Lago</option>
               <option value="Los Algarrobos">Los Algarrobos</option>
-              <option value="Malagueño">Martin Ferreyra</option>
+              <option value="MalagueÃ±o">Martin Ferreyra</option>
               <option value="Tanti">Parador Stadium</option>
               <option value="Tanti">Deportivo San Jose</option>
               <option value="Bialet Masse">Club Deportivo Bialet Masse</option>
@@ -855,7 +106,7 @@
         <div><label class="fg-label">Sede</label>
           <select class="fg-select" id="medit-sede">
             <option value="Sede C.P">Sede Carlos paz</option>
-            <option value="Sede Malagueño">Sede Malagueño</option>
+            <option value="Sede MalagueÃ±o">Sede MalagueÃ±o</option>
             <option value="Sede Tanti">Sede Tanti</option>
             <option value="Sede Siquiman">Sede Siquiman</option>
             <option value="Sede Bialet Masse">Sede Bialet Masse</option>
@@ -863,7 +114,7 @@
           </select>
         </div>
         <div><label class="fg-label">Usuario</label><input class="fg-input" type="text" id="medit-user" /></div>
-        <div><label class="fg-label">Contraseña</label><input class="fg-input" type="text" id="medit-pass" /></div>
+        <div><label class="fg-label">ContraseÃ±a</label><input class="fg-input" type="text" id="medit-pass" /></div>
       </div>
       <div class="modal-btns">
         <button class="btn-cancelar" onclick="cerrarModal('modal-maestro')">Cancelar</button>
@@ -874,9 +125,9 @@
 
   <div class="sidebar" id="sidebar">
     <div class="sidebar-head">
-      <img src="logo escuela.png" alt="Escudo Chul Hak San" class="logo-escudo">
+      <img src="assets/images/logo escuela.png" alt="Escudo Chul Hak San" class="logo-escudo">
       <div class="s-titulo">Escuela de Taekwondo Chuk Hak San</div>
-      <div class="s-sub">Villa Carlos Paz / Tanti / Siquiman / Malagueño / Bialet Masse / La Falda </div>
+      <div class="s-sub">Villa Carlos Paz / Tanti / Siquiman / MalagueÃ±o / Bialet Masse / La Falda </div>
     </div>
     <div class="sidebar-menu">
       <button class="menu-item activo" onclick="ir('sedes','Nuestras Sedes',this)">
@@ -887,16 +138,16 @@
         <i class="ti ti-clock"></i> Horarios
         <i class="ti ti-chevron-right chevron"></i>
       </button>
-      <button class="menu-item" onclick="ir('examenes','Exámenes',this)">
-        <i class="ti ti-certificate"></i> Exámenes
+      <button class="menu-item" onclick="ir('examenes','ExÃ¡menes',this)">
+        <i class="ti ti-certificate"></i> ExÃ¡menes
         <i class="ti ti-chevron-right chevron"></i>
       </button>
       <button class="menu-item" onclick="ir('maestros','Nuestros Maestros',this)">
         <i class="ti ti-user"></i> Maestros
         <i class="ti ti-chevron-right chevron"></i>
       </button>
-      <button class="menu-item" onclick="ir('ubicacion','Ubicación',this)">
-        <i class="ti ti-location"></i> Ubicación
+      <button class="menu-item" onclick="ir('ubicacion','UbicaciÃ³n',this)">
+        <i class="ti ti-location"></i> UbicaciÃ³n
         <i class="ti ti-chevron-right chevron"></i>
       </button>
       <button class="menu-item" onclick="ir('tienda','Tienda Oficial',this)">
@@ -908,33 +159,38 @@
         <i class="ti ti-chevron-right chevron"></i>
       </button>
     </div>
-    <div class="sidebar-foot">Escuela de Taekwondo © 2026</div>
-    <div class="sidebar-foot">Página Creada por Tiago Delfini</div>
+    <div class="sidebar-foot">Escuela de Taekwondo Â© 2026</div>
+    <div class="sidebar-foot">PÃ¡gina Creada por Tiago Delfini</div>
   </div>
 
   <div class="topbar">
     <div class="topbar-izq">
-      <button class="btn-ham" id="btnHam" onclick="toggleMenu()" aria-label="Abrir menú">
+      <button class="btn-ham" id="btnHam" onclick="toggleMenu()" aria-label="Abrir menÃº">
         <span></span><span></span><span></span>
       </button>
       <div class="topbar-logo">
-        <img src="logo escuela.png" alt="Escudo Chul Hak San" class="logo-escudo">
+        <img src="assets/images/logo escuela.png" alt="Escudo Chul Hak San" class="logo-escudo">
         <div>
           <div class="nombre">CHUL HAK SAN</div>
-          <div class="sub">Villa Carlos Paz · Córdoba</div>
+          <div class="sub">Villa Carlos Paz Â· CÃ³rdoba</div>
         </div>
       </div>
     </div>
     <span class="topbar-seccion" id="topbarSeccion">Nuestras Sedes</span>
-    <button id="btn-acceso-menu" onclick="irALogin()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-        <i class="ti ti-lock"></i> Acceder
+    <div class="topbar-acciones">
+      <button class="btn-tema" id="btn-tema" onclick="toggleTema()" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+        <i class="ti ti-moon" aria-hidden="true"></i>
       </button>
-    <button id="btn-gestion-top" onclick="volverAGestion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-        <i class="ti ti-layout-dashboard"></i> Gestión
-      </button>
-    <button id="btn-salir-top" onclick="cerrarSesion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-        <i class="ti ti-logout"></i> Salir
-      </button>
+      <button id="btn-acceso-menu" onclick="irALogin()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
+          <i class="ti ti-lock"></i> Acceder
+        </button>
+      <button id="btn-gestion-top" onclick="volverAGestion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
+          <i class="ti ti-layout-dashboard"></i> GestiÃ³n
+        </button>
+      <button id="btn-salir-top" onclick="cerrarSesion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
+          <i class="ti ti-logout"></i> Salir
+        </button>
+    </div>
   </div>
 
   <div class="contenido">
@@ -942,13 +198,13 @@
     <div class="section visible" id="sedes">
       <div class="hero-banner">
         <div><h2>Nuestras Sedes</h2><p></p></div>
-        <span class="h-emoji">🏛️</span>
+        <span class="h-emoji">ðŸ›ï¸</span>
       </div>
       <div class="grid4">
         <div class="card">
-          <div class="sede-icon">🏛️</div>
+          <div class="sede-icon">ðŸ›ï¸</div>
           <div class="sede-nombre">Sedes Carlos Paz</div>
-          <div class="sede-dir">Av. San Martín 450<br>Villa Carlos Paz</div>
+          <div class="sede-dir">Av. San MartÃ­n 450<br>Villa Carlos Paz</div>
           <span class="badge">C.V Sol y Lago</span>
           <span class="badge">Las Ensenadas</span>
           <span class="badge">Las Malvinas</span>
@@ -958,35 +214,35 @@
 
         </div>
         <div class="card">
-          <div class="sede-icon">🏢</div>
-          <div class="sede-nombre">Malagueño</div>
-          <div class="sede-dir">Los Álamos 120<br>Barrio Norte</div>
+          <div class="sede-icon">ðŸ¢</div>
+          <div class="sede-nombre">MalagueÃ±o</div>
+          <div class="sede-dir">Los Ãlamos 120<br>Barrio Norte</div>
           <span class="badge">Club Marin Ferreyra</span>
         </div>
         <div class="card">
-          <div class="sede-icon">🏫</div>
+          <div class="sede-icon">ðŸ«</div>
           <div class="sede-nombre">Tanti</div>
           <div class="sede-dir">Urquiza 890<br>Villa del Lago</div>
           <span class="badge">Instituto San Jose</span>
           <span class="badge">Stadium Parador</span>
         </div>
         <div class="card">
-          <div class="sede-icon">🏫</div>
+          <div class="sede-icon">ðŸ«</div>
           <div class="sede-nombre">Siquiman</div>
           <div class="sede-dir">Urquiza 890<br>Villa del Lago</div>
           <span class="badge">Sum</span>
         </div>
         <div class="card">
-          <div class="sede-icon">🏫</div>
+          <div class="sede-icon">ðŸ«</div>
           <div class="sede-nombre">La Falda</div>
           <div class="sede-dir">Urquiza 890<br>Villa del Lago</div>
           <span class="badge">Club la falda</span>
           <span class="badge">Centro de Jubilados</span>
         </div>
         <div class="card">
-          <div class="sede-icon">🏫</div>
+          <div class="sede-icon">ðŸ«</div>
           <div class="sede-nombre">Bialet Masse</div>
-          <div class="sede-dir">Belgrano 33<br>Cosquín</div>
+          <div class="sede-dir">Belgrano 33<br>CosquÃ­n</div>
           <span class="badge">Club Bialet Masse</span>
         </div>
       </div>
@@ -994,50 +250,50 @@
 
     <div class="section" id="horarios">
       <div class="hero-banner">
-        <div><h2>Horarios</h2><p>Tocá tu sede para ver los salones y horarios disponibles</p></div>
-        <span class="h-emoji">⏰</span>
+        <div><h2>Horarios</h2><p>TocÃ¡ tu sede para ver los salones y horarios disponibles</p></div>
+        <span class="h-emoji">â°</span>
       </div>
       <div class="sede-grid" id="sede-grid"></div>
     </div>
 
     <div class="section" id="examenes">
       <div class="hero-banner">
-        <div><h2>Exámenes</h2><p>Calendario de exámenes y competencias 2026</p></div>
-        <span class="h-emoji">🥋</span>
+        <div><h2>ExÃ¡menes</h2><p>Calendario de exÃ¡menes y competencias 2026</p></div>
+        <span class="h-emoji">ðŸ¥‹</span>
       </div>
       <div class="grid3">
         <div class="card-azul">
-          <div class="cabecera">🥋 Próximos exámenes <small>Sede Central — 2026</small></div>
+          <div class="cabecera">ðŸ¥‹ PrÃ³ximos exÃ¡menes <small>Sede Central â€” 2026</small></div>
           <div class="cuerpo">
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#FFD700"></span>Blanco → PuntaAmarilla</span><span class="strong">14 Jun</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff8c00"></span>PuntaAmarilla → Amarillo</span><span class="strong">14 Jun</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#5f8005"></span>Amarillo → PuntaVerde</span><span class="strong">14 Jun</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#228B22"></span>PuntaVerde → Verde</span><span class="strong">12 Jul</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#028d6a"></span>Verde → PuntaAzul</span><span class="strong">12 Jul</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#0211df"></span>PuntaAzul → Azul</span><span class="strong">20 Sep</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#4c00ff"></span>Azul → PuntaRoja</span><span class="strong">15 Nov</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff0000"></span>PuntaRoja → Rojo</span><span class="strong">14 Jun</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff0000"></span>Rojo → PuntaNegra</span><span class="strong">14 Jun</span></div>
-            <div class="fila"><span class="muted"><span class="dot-g" style="background:#000000"></span>PuntaNegra → Negro</span><span class="strong">14 Jun</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#FFD700"></span>Blanco â†’ PuntaAmarilla</span><span class="strong">14 Jun</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff8c00"></span>PuntaAmarilla â†’ Amarillo</span><span class="strong">14 Jun</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#5f8005"></span>Amarillo â†’ PuntaVerde</span><span class="strong">14 Jun</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#228B22"></span>PuntaVerde â†’ Verde</span><span class="strong">12 Jul</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#028d6a"></span>Verde â†’ PuntaAzul</span><span class="strong">12 Jul</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#0211df"></span>PuntaAzul â†’ Azul</span><span class="strong">20 Sep</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#4c00ff"></span>Azul â†’ PuntaRoja</span><span class="strong">15 Nov</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff0000"></span>PuntaRoja â†’ Rojo</span><span class="strong">14 Jun</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff0000"></span>Rojo â†’ PuntaNegra</span><span class="strong">14 Jun</span></div>
+            <div class="fila"><span class="muted"><span class="dot-g" style="background:#000000"></span>PuntaNegra â†’ Negro</span><span class="strong">14 Jun</span></div>
           </div>
         </div>
         <div class="card-azul">
-          <div class="cabecera">📋 Requisitos para rendir</div>
+          <div class="cabecera">ðŸ“‹ Requisitos para rendir</div>
           <div class="cuerpo">
-            <div class="fila"><span class="muted">Meses de práctica</span><span class="strong">Mín. 3</span></div>
-            <div class="fila"><span class="muted">Asistencia</span><span class="strong">Mín. 80%</span></div>
+            <div class="fila"><span class="muted">Meses de prÃ¡ctica</span><span class="strong">MÃ­n. 3</span></div>
+            <div class="fila"><span class="muted">Asistencia</span><span class="strong">MÃ­n. 80%</span></div>
             <div class="fila"><span class="muted">Arancel</span><span class="strong">Consultar sede</span></div>
-            <div class="fila"><span class="muted">Inscripción</span><span class="strong">15 días antes</span></div>
+            <div class="fila"><span class="muted">InscripciÃ³n</span><span class="strong">15 dÃ­as antes</span></div>
             <div class="fila"><span class="muted">Uniforme</span><span class="strong">Dobok completo</span></div>
           </div>
         </div>
         <div class="card-azul">
-          <div class="cabecera">🏆 Competencias 2026</div>
+          <div class="cabecera">ðŸ† Competencias 2026</div>
           <div class="cuerpo">
             <div class="fila"><span class="muted">Interno anual</span><span class="strong">28 Jun</span></div>
-            <div class="fila"><span class="muted">Copa Córdoba</span><span class="strong">Ago 2026</span></div>
+            <div class="fila"><span class="muted">Copa CÃ³rdoba</span><span class="strong">Ago 2026</span></div>
             <div class="fila"><span class="muted">Nacional juvenil</span><span class="strong">Oct 2026</span></div>
-            <div class="fila"><span class="muted">Cierre de año</span><span class="strong">Nov 2026</span></div>
+            <div class="fila"><span class="muted">Cierre de aÃ±o</span><span class="strong">Nov 2026</span></div>
           </div>
         </div>
       </div>
@@ -1045,98 +301,98 @@
 
     <div class="section" id="maestros">
       <div class="hero-banner">
-        <div><h2>Nuestros Maestros</h2><p>Instructores certificados por la Federación</p></div>
-        <span class="h-emoji">👨‍🏫</span>
+        <div><h2>Nuestros Maestros</h2><p>Instructores certificados por la FederaciÃ³n</p></div>
+        <span class="h-emoji">ðŸ‘¨â€ðŸ«</span>
       </div>
       <div class="grid2">
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">AD</div>
-            <div><div class="m-nombre">Andres Di Bello</div><div class="m-sub">Carlos Paz · Negro 4° Dan</div></div>
+            <div><div class="m-nombre">Andres Di Bello</div><div class="m-sub">Carlos Paz Â· Negro 4Â° Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 10-0001</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Andres@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> Lun · Mié · Vie</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> Lun Â· MiÃ© Â· Vie</div>
         </div>
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">VS</div>
-            <div><div class="m-nombre">Valentin Saez</div><div class="m-sub">Carlos paz / Tanti / La Falda · Negro 4° Dan</div></div>
+            <div><div class="m-nombre">Valentin Saez</div><div class="m-sub">Carlos paz / Tanti / La Falda Â· Negro 4Â° Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 20-0002</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Valentin@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> Lun · Mié · Vie</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> Lun Â· MiÃ© Â· Vie</div>
         </div>
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">SS</div>
-            <div><div class="m-nombre">Santiago Saez</div><div class="m-sub">Carlos paz/ Tanti / Siquiman · Negro 3° Dan</div></div>
+            <div><div class="m-nombre">Santiago Saez</div><div class="m-sub">Carlos paz/ Tanti / Siquiman Â· Negro 3Â° Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 30-0003</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Santiago@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> Mar · Jue · Sáb</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> Mar Â· Jue Â· SÃ¡b</div>
         </div>
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">ND</div>
-            <div><div class="m-nombre">Natalia Daris </div><div class="m-sub">Bialet Masse / Carlos Paz · Negro 2° Dan</div></div>
+            <div><div class="m-nombre">Natalia Daris </div><div class="m-sub">Bialet Masse / Carlos Paz Â· Negro 2Â° Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 40-0004</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Natalia@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> Sáb · Dom</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> SÃ¡b Â· Dom</div>
         </div>
       </div>
     </div>
 
     <div class="section" id="ubicacion">
       <div class="hero-banner">
-        <div><h2>Ubicación</h2><p>Encontrá el salón más cercano a vos</p></div>
-        <span class="h-emoji">📍</span>
+        <div><h2>UbicaciÃ³n</h2><p>EncontrÃ¡ el salÃ³n mÃ¡s cercano a vos</p></div>
+        <span class="h-emoji">ðŸ“</span>
       </div>
       <div class="grid2">
         <div class="mapa-card">
-          <h3>🏛️ Las Ensenadas</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Las Ensenadas</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/KTPGXN8hEL8gKR9k8?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>🏛️ C.V Sol y Lago</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ C.V Sol y Lago</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/vDbT9Yu9a8kyMtbN6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>🏛️ Los Algarrobos</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Los Algarrobos</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/KCZbyAyb1cZDdssT9?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>🏛️ Las Malvinas</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Las Malvinas</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/DFcujk31umxvDynV6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>🏛️ Altos de San Pedro</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Altos de San Pedro</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/j8hx9LtAWyNXaqxM8?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -1144,8 +400,8 @@
         </div>
 
          <div class="mapa-card">
-          <h3>🏛️ C.J Edad Dorada</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ C.J Edad Dorada</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/fBRDmLzZW7W1ELrS6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -1153,15 +409,15 @@
         </div>
         
         <div class="mapa-card">
-          <h3>🏢 Martin Ferreyra</h3>
-          <div class="mapa-dir">Los Álamos 120, Barrio Norte, V. Carlos Paz</div>
+          <h3>ðŸ¢ Martin Ferreyra</h3>
+          <div class="mapa-dir">Los Ãlamos 120, Barrio Norte, V. Carlos Paz</div>
           <div class="mapa-dir">Referencia: esquina con Calle Los Pinos</div>
           <a class="map-link" href="https://maps.google.com" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>🏫 Stadium Parador</h3>
+          <h3>ðŸ« Stadium Parador</h3>
           <div class="mapa-dir">Urquiza 890, Villa del Lago, V. Carlos Paz</div>
           <div class="mapa-dir">Referencia: al lado del polideportivo municipal</div>
           <a class="map-link" href="https://maps.app.goo.gl/pwnXgYeeqAb8Jfag7?g_st=iwb" target="_blank">
@@ -1169,25 +425,25 @@
           </a>
         </div>
         <div class="mapa-card">
-          <h3>⛳ Instituto San Jose</h3>
-          <div class="mapa-dir">Belgrano 33, Cosquín, Córdoba</div>
-          <div class="mapa-dir">Referencia: a media cuadra del río</div>
+          <h3>â›³ Instituto San Jose</h3>
+          <div class="mapa-dir">Belgrano 33, CosquÃ­n, CÃ³rdoba</div>
+          <div class="mapa-dir">Referencia: a media cuadra del rÃ­o</div>
           <a class="map-link" href="https://maps.app.goo.gl/sMpJBP2pxP1wxVAt5?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
 
         <div class="mapa-card">
-          <h3>⛳ Sum</h3>
-          <div class="mapa-dir">Belgrano 33, Cosquín, Córdoba</div>
-          <div class="mapa-dir">Referencia: a media cuadra del río</div>
+          <h3>â›³ Sum</h3>
+          <div class="mapa-dir">Belgrano 33, CosquÃ­n, CÃ³rdoba</div>
+          <div class="mapa-dir">Referencia: a media cuadra del rÃ­o</div>
           <a class="map-link" href="https://maps.app.goo.gl/PhYHDdaWBrdJW5iB7?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>🏛️ Bialet Masse</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Bialet Masse</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/nvnAUkvhv48iCqLK7?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -1195,8 +451,8 @@
         </div>
 
         <div class="mapa-card">
-          <h3>🏛️ Centro de Jubilados La Falda</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Centro de Jubilados La Falda</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/Fx7yrM7MQw62Z9zW9?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -1204,8 +460,8 @@
         </div>
 
          <div class="mapa-card">
-          <h3>🏛️ Club Atletico La Falda</h3>
-          <div class="mapa-dir">Av. San Martín 450, Villa Carlos Paz, Córdoba</div>
+          <h3>ðŸ›ï¸ Club Atletico La Falda</h3>
+          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/pxWPQqBrRf5XZW5b6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -1218,16 +474,16 @@
     <div class="section" id="tienda">
       <div class="hero-banner">
         <div><h2>Tienda Oficial</h2><p>Equipamiento e indumentaria de la escuela Chul Hak San</p></div>
-        <span class="h-emoji">🛒</span>
+        <span class="h-emoji">ðŸ›’</span>
       </div>
       <div class="tienda-grid">
         <div class="producto-card">
           <div class="producto-badge">Oficial</div>
           <div class=""></div> 
-          <img src="Dobok.png" alt="Dobok Oficial" class="tienda-img">
+          <img src="assets/images/Dobok.png" alt="Dobok Oficial" class="tienda-img">
           <div class="producto-info">
             <h3>Dobok Oficial (Uniforme)</h3>
-            <p class="producto-desc">Uniforme obligatorio para clases y exámenes. Tela de alta resistencia.</p>
+            <p class="producto-desc">Uniforme obligatorio para clases y exÃ¡menes. Tela de alta resistencia.</p>
             <div class="producto-pie">
               <span class="producto-precio">$45.000</span>
               <span class="producto-talle">Talles: 1 al 5</span>
@@ -1237,10 +493,10 @@
         <div class="producto-card">
           <div class="producto-badge">Equipo</div>
           <div class="producto-info"></div>
-          <img src="guantesRojos.png" alt="" class="tienda-img">
+          <img src="assets/images/guantesRojos.png" alt="" class="tienda-img">
           <div class="producto-info">
-            <h3>Protectores de Puño y Pie</h3>
-            <p class="producto-desc">Kit de protección obligatorio para la práctica de lucha (Sparring).</p>
+            <h3>Protectores de PuÃ±o y Pie</h3>
+            <p class="producto-desc">Kit de protecciÃ³n obligatorio para la prÃ¡ctica de lucha (Sparring).</p>
             <div class="producto-pie">
               <span class="producto-precio">$38.000</span>
               <span class="producto-talle">S - M - L</span>
@@ -1252,10 +508,10 @@
  <div class="producto-card">
           <div class="producto-badge">Equipo</div>
           <div class="producto-info"></div>
-          <img src="GuantesAzul.png" alt="" class="tienda-img">
+          <img src="assets/images/GuantesAzul.png" alt="" class="tienda-img">
           <div class="producto-info">
-            <h3>Protectores de Puño y Pie</h3>
-            <p class="producto-desc">Kit de protección obligatorio para la práctica de lucha (Sparring).</p>
+            <h3>Protectores de PuÃ±o y Pie</h3>
+            <p class="producto-desc">Kit de protecciÃ³n obligatorio para la prÃ¡ctica de lucha (Sparring).</p>
             <div class="producto-pie">
               <span class="producto-precio">$38.000</span>
               <span class="producto-talle">S - M - L</span>
@@ -1268,13 +524,13 @@
           <div class="producto-card">
           <div class="producto-badge">Indumentaria</div>
           <div class="producto-info"></div>
-          <img src="RemeraNegra.png" alt="" class="tienda-img">
+          <img src="assets/images/RemeraNegra.png" alt="" class="tienda-img">
           <div class="producto-info">
             <h3>Remera de Entrenamiento color Negro</h3>
-            <p class="producto-desc">Remera para los días de calor y eventos especiales de la escuela.</p>
+            <p class="producto-desc">Remera para los dÃ­as de calor y eventos especiales de la escuela.</p>
             <div class="producto-pie">
               <span class="producto-precio">$18.000</span>
-              <span class="producto-talle">Niños y Adultos</span>
+              <span class="producto-talle">NiÃ±os y Adultos</span>
             </div>
           </div>
         </div>
@@ -1284,13 +540,13 @@
         <div class="producto-card">
           <div class="producto-badge">Indumentaria</div>
           <div class="producto-info"></div>
-          <img src="Remera.png" alt="" class="tienda-img">
+          <img src="assets/images/Remera.png" alt="" class="tienda-img">
           <div class="producto-info">
             <h3>Remera de Entrenamiento color Blanco</h3>
-            <p class="producto-desc">Remera para los días de calor y eventos especiales de la escuela.</p>
+            <p class="producto-desc">Remera para los dÃ­as de calor y eventos especiales de la escuela.</p>
             <div class="producto-pie">
               <span class="producto-precio">$18.000</span>
-              <span class="producto-talle">Niños y Adultos</span>
+              <span class="producto-talle">NiÃ±os y Adultos</span>
             </div>
           </div>
         </div>
@@ -1300,13 +556,13 @@
     <div class="section" id="nosotros">
       <div class="hero-banner">
         <div><h2>Sobre Nosotros</h2><p>La escuela de Tawkwondo mas grande de todo el pais</p></div>
-        <span class="h-emoji">🏆</span>
+        <span class="h-emoji">ðŸ†</span>
       </div>
       <div class="card" style="font-size:15px; color:#444; line-height:1.8;">
         <p>Somos una escuela de Tawkwondo mas grande del pais, una que cuenta con un legado mas que longevo y una tradicion excelente.
-          Nos enfocamos en la enseñanza del arte marcial con una metodologia estructurada y progresiva que se adapta a todas las edades.
+          Nos enfocamos en la enseÃ±anza del arte marcial con una metodologia estructurada y progresiva que se adapta a todas las edades.
         </p>
-        <p style="margin-top:14px">Nuestros instructores son cinturones negros certificados por la Federación Chul Hak San, con experiencia en competencia nacional e internacional.</p>
+        <p style="margin-top:14px">Nuestros instructores son cinturones negros certificados por la FederaciÃ³n Chul Hak San, con experiencia en competencia nacional e internacional.</p>
         
         <h3 style="font-size:15px; font-weight:700; color:#333; margin-top:22px; margin-bottom:6px">Grados de Cinturones</h3>
         <div class="cinturones">
@@ -1327,26 +583,26 @@
         <div class="faq-contenedor">
           <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              ¿A qué edad se puede empezar a entrenar?
+              Â¿A quÃ© edad se puede empezar a entrenar?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
-              <p>En nuestra escuela recibimos alumnos a partir de los 5 años en las clases infantiles. No hay límite de edad para los grupos de adultos.</p>
+              <p>En nuestra escuela recibimos alumnos a partir de los 5 aÃ±os en las clases infantiles. No hay lÃ­mite de edad para los grupos de adultos.</p>
             </div>
           </div>
           <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              ¿Necesito tener estado físico previo?
+              Â¿Necesito tener estado fÃ­sico previo?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
-              <p>¡Para nada! El estado físico, la fuerza y la flexibilidad se van desarrollando clase a clase de forma progresiva.</p>
+              <p>Â¡Para nada! El estado fÃ­sico, la fuerza y la flexibilidad se van desarrollando clase a clase de forma progresiva.</p>
             </div>
           </div>
 
  <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              ¿Como puedo asistir al el proximo examen?
+              Â¿Como puedo asistir al el proximo examen?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
@@ -1357,7 +613,7 @@
 
            <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              ¿Que tipo de ropa se utiliza para las clases?
+              Â¿Que tipo de ropa se utiliza para las clases?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
@@ -1367,7 +623,7 @@
 
  <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              ¿Que beneficios tiene el practicar esta disiplina?
+              Â¿Que beneficios tiene el practicar esta disiplina?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
@@ -1381,14 +637,14 @@
 
 
     
-<!-- ══ LOGIN ══ -->
+<!-- â•â• LOGIN â•â• -->
     <div class="section" id="login">
       <div class="hero-banner">
         <div><h2>Acceso al Sistema</h2><p>Inicio de sesion para maestros</p></div>
-        <span class="h-emoji">🔐</span>
+        <span class="h-emoji">ðŸ”</span>
       </div>
       <div class="card" style="max-width:400px; margin: 20px auto; padding: 24px; text-align:center">
-        <p style="font-size:14px;color:#666;margin-bottom:18px">Usá el botón "Acceder" en la barra superior para iniciar sesión.</p>
+        <p style="font-size:14px;color:#666;margin-bottom:18px">UsÃ¡ el botÃ³n "Acceder" en la barra superior para iniciar sesiÃ³n.</p>
         <button onclick="irALogin()" style="padding:12px 24px;background:#1a2a4a;color:white;border:none;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">
           <i class="ti ti-lock"></i> Abrir login
         </button>
@@ -1397,15 +653,15 @@
   </div> 
 
 
-  <!-- ══ APP ══ -->
+  <!-- â•â• APP â•â• -->
    <div class="screen" id="s-app">
     <div class="app-wrap">
        <div class="card" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:14px 20px">
          <div style="display:flex;align-items:center;gap:12px">
-           <span style="font-size:28px">🥋</span>
+           <span style="font-size:28px">ðŸ¥‹</span>
            <div>
-            <div class="topbar-nombre" id="tb-nombre" style="font-size:15px;font-weight:700;color:#111">—<span class="admin-badge" id="tb-badge" style="display:none">ADMIN</span></div>
-            <div class="topbar-rol" id="tb-rol" style="font-size:12px;color:var(--muted)">—</div>
+            <div class="topbar-nombre" id="tb-nombre" style="font-size:15px;font-weight:700;color:#111">â€”<span class="admin-badge" id="tb-badge" style="display:none">ADMIN</span></div>
+            <div class="topbar-rol" id="tb-rol" style="font-size:12px;color:var(--muted)">â€”</div>
            </div>
          </div>
          <button class="btn-salir" onclick="cerrarSesion()" style="background:#f5f5f5;border:1px solid #ddd;color:#444;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Segoe UI',sans-serif">
@@ -1420,10 +676,10 @@
       <div class="stats-row" id="dash-stats"></div>
       <div class="chart-grid">
         <div class="chart-card"><h3><i class="ti ti-chart-bar" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Alumnos por sede</h3><canvas id="chart-sedes" height="200"></canvas></div>
-        <div class="chart-card"><h3><i class="ti ti-chart-donut" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Distribución de cinturones</h3><canvas id="chart-cinturones" height="200"></canvas></div>
+        <div class="chart-card"><h3><i class="ti ti-chart-donut" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>DistribuciÃ³n de cinturones</h3><canvas id="chart-cinturones" height="200"></canvas></div>
       </div>
       <div class="chart-grid">
-        <div class="chart-card"><h3><i class="ti ti-trending-up" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Asistencia últimas 7 fechas</h3><canvas id="chart-asist" height="180"></canvas></div>
+        <div class="chart-card"><h3><i class="ti ti-trending-up" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Asistencia Ãºltimas 7 fechas</h3><canvas id="chart-asist" height="180"></canvas></div>
         <div class="chart-card"><h3><i class="ti ti-trophy" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Alumnos por rango</h3><canvas id="chart-rangos" height="180"></canvas></div>
       </div>
       </div>
@@ -1435,11 +691,11 @@
         <div class="card">
           <div class="card-title"><i class="ti ti-user-plus" aria-hidden="true"></i>Agregar maestro</div>
           <div class="form-grid">
-            <div><label class="fg-label">Nombre completo</label><input class="fg-input" type="text" id="m-nombre" placeholder="Ej: Laura Gómez" /></div>
+            <div><label class="fg-label">Nombre completo</label><input class="fg-input" type="text" id="m-nombre" placeholder="Ej: Laura GÃ³mez" /></div>
               <div><label class="fg-label">Sede</label>
                 <select class="fg-select" id="m-sede">
                   <option value="Sede Carlos Paz ">Carlos Paz</option>
-                  <option value="Sede Malagueño">Malagueño</option>
+                  <option value="Sede MalagueÃ±o">MalagueÃ±o</option>
                   <option value="Sede Tanti">Tanti</option>
                   <option value="Sede Siquiman">Siquiman</option>
                   <option value="Sede Bialet Masse">Bialet Masse</option>
@@ -1448,7 +704,7 @@
                     </select>
                   </div>
                   <div><label class="fg-label">Usuario</label><input class="fg-input" type="text" id="m-user" placeholder="laura.gomez" /></div>
-                  <div><label class="fg-label">Contraseña</label><input class="fg-input" type="text" id="m-pass" placeholder="mínimo 4 caracteres" /></div></div>
+                  <div><label class="fg-label">ContraseÃ±a</label><input class="fg-input" type="text" id="m-pass" placeholder="mÃ­nimo 4 caracteres" /></div></div>
                   <button class="btn-azul" onclick="agregarMaestro()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar maestro</button>
         </div>
         <div class="card">
@@ -1472,18 +728,18 @@
       <div class="card" id="card-agregar-alumno">
         <div class="card-title"><i class="ti ti-user-plus" aria-hidden="true"></i>Agregar alumno</div>
         <div class="form-grid">
-          <div><label class="fg-label">Nombre completo</label><input class="fg-input" type="text" id="al-nombre" placeholder="Ej: Juan García" /></div>
+          <div><label class="fg-label">Nombre completo</label><input class="fg-input" type="text" id="al-nombre" placeholder="Ej: Juan GarcÃ­a" /></div>
           <div><label class="fg-label">Sede</label>
             <select class="fg-select" id="al-sede">
              <option value="Sede Carlos Paz ">Carlos Paz</option>
-                  <option value="Sede Malagueño">Malagueño</option>
+                  <option value="Sede MalagueÃ±o">MalagueÃ±o</option>
                   <option value="Sede Tanti">Tanti</option>
                   <option value="Sede Siquiman">Siquiman</option>
                   <option value="Sede Bialet Masse">Bialet Masse</option>
                   <option value="Sede La Falda">La Falda</option>
             </select>
           </div>
-          <div><label class="fg-label">Cinturón actual</label>
+          <div><label class="fg-label">CinturÃ³n actual</label>
             <select class="fg-select" id="al-cinturon">
               <option value="blanco">Blanco</option>
               <option value="punta amarilla">Punta amarilla</option>
@@ -1499,7 +755,7 @@
             </select>
           </div>
           <div><label class="fg-label">Fecha de ingreso</label><input class="fg-input" type="date" id="al-fecha" /></div>
-          <div><label class="fg-label">Salón</label>
+          <div><label class="fg-label">SalÃ³n</label>
             <select class="fg-select" id="al-salon">
               <option value="Las Ensenadas">Las Ensenadas</option>
               <option value="S.V Las Malvinas">Las Malvinas</option>
@@ -1507,7 +763,7 @@
               <option value="Los Algarrobos">Los Algarrobos</option>
               <option value="C.P San Pedro">C.V Altos de San Pedro</option>
               <option value="C.J.E.D">C.J Edad Dorada</option>
-              <option value="Malagueño">Martin Ferreyra</option>
+              <option value="MalagueÃ±o">Martin Ferreyra</option>
               <option value="Tanti">Parador Stadium</option>
               <option value="Tanti">Instituto San Jose</option>
               <option value="Siquiman">Soum</option>
@@ -1533,7 +789,7 @@
           <select class="fg-select" id="filtro-sede" onchange="renderTablaAlumnos()" style="max-width:180px">
             <option value="">Todas las sedes</option>
             <option value="Sede C.P">Carlos Paz</option>
-            <option value="Sede Malagueño">Malagueño</option>
+            <option value="Sede MalagueÃ±o">MalagueÃ±o</option>
             <option value="Sede Tanti">Tanti</option>
             <option value="Sede Siquiman">Siquiman</option>
             <option value="Sede Punilla">Bialet Masse</option>
@@ -1547,7 +803,7 @@
             <option value="Los Algarrobos">Los Algarrobos</option>
             <option value="C.P San Pedro">C.V Altos de San Pedro</option>
             <option value="C.J.E.D">C.J Edad Dorada</option>
-            <option value="Malagueño">Martin Ferreyra</option>
+            <option value="MalagueÃ±o">Martin Ferreyra</option>
             <option value="Tanti">Parador Stadium</option>
             <option value="Tanti">Instituto San Jose</option>
             <option value="Siquiman">Soum</option>
@@ -1569,16 +825,16 @@
         <div class="card-title"><i class="ti ti-calendar" aria-hidden="true"></i>Tomar asistencia</div>
         <div class="asist-controles">
           <div><label class="fg-label">Fecha</label><input class="fg-input" type="date" id="asist-fecha" style="width:160px" /></div>
-          <div><label class="fg-label">Salón</label>
+          <div><label class="fg-label">SalÃ³n</label>
             <select class="fg-select" id="asist-salon" onchange="renderAsistencia()" style="width:220px">
-              <option value="">Seleccionar salón</option>
+              <option value="">Seleccionar salÃ³n</option>
               <option value="Las Ensenadas">Las Ensenadas</option>
               <option value="S.V Las Malvinas">Las Malvinas</option>
               <option value="Sol y Lago">Sol y Lago</option>
               <option value="Los Algarrobos">Los Algarrobos</option>
               <option value="C.P San Pedro">C.V Altos de San Pedro</option>
             <option value="C.J.E.D">C.J Edad Dorada</option>
-              <option value="Malagueño">Martin Ferreyra</option>
+              <option value="MalagueÃ±o">Martin Ferreyra</option>
               <option value="Tanti">Parador Stadium</option>
               <option value="Tanti">Instituto San Jose</option>
               <option value="Siquiman">Soum</option>
@@ -1603,7 +859,7 @@
     <!-- TAB: LOGROS -->
     <div class="tab-content" id="tab-logros">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
-        <label style="font-size:13px;color:var(--muted)">Filtrar por salón:</label>
+        <label style="font-size:13px;color:var(--muted)">Filtrar por salÃ³n:</label>
         <select class="fg-select" id="logros-salon" onchange="renderLogros()" style="width:220px">
           <option value="">Todos los salones</option>
           <option value="Las Ensenadas">Las Ensenadas</option>
@@ -1612,7 +868,7 @@
               <option value="Los Algarrobos">Los Algarrobos</option>
               <option value="C.P San Pedro">C.V Altos de San Pedro</option>
             <option value="C.J.E.D">C.J Edad Dorada</option>
-              <option value="Malagueño">Martin Ferreyra</option>
+              <option value="MalagueÃ±o">Martin Ferreyra</option>
               <option value="Tanti">Parador Stadium</option>
               <option value="Tanti">Instituto San Jose</option>
               <option value="Siquiman">Soum</option>
@@ -1630,914 +886,8 @@
 
 
 
-  <script>
-
-/* ══════════════════════════════════════
-   DATOS INICIALES
-══════════════════════════════════════ */
-const ADMIN = { usuario:'tiago.delfini', pass:'admin1111', nombre:'Tiago Delfini', rol:'Administrador General' }
-
-let MAESTROS = {
-  'saezsantiago29@gmail.com':{ pass:'tkd1235', nombre:'Santiago Saez', sede:'Maestro en: Carlos Paz - Malagueño - Tanti - Siquiman' },
-  'valentin.saez':   { pass:'tkd1234', nombre:'Valentin Saez',    sede:'Maestro en : Carlos paz - Tanti' },
-  'andres.dibello':    { pass:'tkd1234', nombre:'Andrés Di bello',     sede:'Maestro en: Carlos Paz'   },
-  'natalia.daris':    { pass:'tkd1234', nombre:'Natalia Daris',     sede:'Maestro en: Carlos paz - Bialet Masse' }
-}
-
-const CINTURONES = {
-  blanco:  { label:'Blanco',   bg:'#fff',    border:'1px solid #ccc', text:'#555' },
-  puntaamarilla:{ label:'Punta Amarilla', bg:'#FFD750', border:'none', text:'#fff' },
-  amarillo:{ label:'Amarillo', bg:'#FFD700', border:'none', text:'#7a5c00' },
-  puntaverde: { label:'Punta Verde',   bg:'#90EE90', border:'none', text:'#fff' },
-  verde:   { label:'Verde',    bg:'#228B22', border:'none', text:'#fff' },
-  puntaazul: { label:'Punta Azul',   bg:'#0000CD', border:'none', text:'#fff' },
-  azul:    { label:'Azul',     bg:'#00008B', border:'none', text:'#fff' },
-  puntaroja: { label:'Punta Roja',   bg:'#FF6347', border:'none', text:'#fff' },
-  rojo:    { label:'Rojo',     bg:'#8B0000', border:'none', text:'#fff' },
-  puntanegra: { label:'Punta Negra',   bg:'#555',    border:'none', text:'#fff' },
-  negro:   { label:'Negro',    bg:'#111',    border:'none', text:'#fff' }
-}
-
-const LOGROS = [
-  { id:'l1', nombre:'Primer paso',        desc:'5 clases asistidas',   clases:5,   icono:'ti-shoe'   },
-  { id:'l2', nombre:'Constante',          desc:'15 clases asistidas',  clases:15,  icono:'ti-flame'  },
-  { id:'l3', nombre:'Dedicado',           desc:'30 clases asistidas',  clases:30,  icono:'ti-star'   },
-  { id:'l4', nombre:'Guerrero',           desc:'50 clases asistidas',  clases:50,  icono:'ti-sword'  },
-  { id:'l5', nombre:'Proximo Maestro', desc:'100 clases asistidas', clases:100, icono:'ti-trophy' },
-   { id:'l5', nombre:'Ejemplo a seguir', desc:'200 clases asistidas', clases:200, icono:'ti-trophy' }
-]
-
-/* ══════════════════════════════════════
-   ESTADO
-══════════════════════════════════════ */
-let usuarioActual = null
-let esAdmin = false
-
-/* ══════════════════════════════════════
-   CARGA INICIAL DESDE localStorage
-   — La clave debe existir Y ser un array
-     con al menos un elemento para ser
-     considerada válida. Cualquier otro
-     caso (ausente, null, corrupto, [])
-     cae al fallback de datos de prueba.
-══════════════════════════════════════ */
-function cargarDesdeStorage(clave, fallback) {
-  try {
-    const raw = localStorage.getItem(clave)
-    if (raw === null) return fallback          // clave nunca guardada
-    const parsed = JSON.parse(raw)
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed  // ✅ dato válido
-    return fallback                            // array vacío o valor inesperado
-  } catch (e) {
-    return fallback                            // JSON corrupto
-  }
-}
-
-const ALUMNOS_DEFECTO = [
-  { id: 'a1', nombre: 'Juan Pérez',        sede: 'Sede Central',  cinturon: 'blanco',   fecha: '2026-01-10', salon: 'Lun/Mié/Vie', maestro: 'carlos.rodriguez' },
-  { id: 'a2', nombre: 'Sofía Rodríguez',   sede: 'Sede Central',  cinturon: 'amarillo', fecha: '2025-11-15', salon: 'Lun/Mié/Vie', maestro: 'carlos.rodriguez' },
-  { id: 'a3', nombre: 'Mateo Gómez',       sede: 'Sede Norte',    cinturon: 'verde',    fecha: '2025-05-20', salon: 'Mar/Jue/Sáb', maestro: 'marcela.lopez'    },
-  { id: 'a4', nombre: 'Valentina Flores',  sede: 'Sede Sur',      cinturon: 'azul',     fecha: '2024-08-12', salon: 'Sáb/Dom',     maestro: 'julian.perez'     },
-  { id: 'a5', nombre: 'Lucas Martínez',    sede: 'Sede Cosquín',  cinturon: 'rojo',     fecha: '2024-03-05', salon: 'Lun/Mié/Vie', maestro: 'ana.gonzalez'     },
-  { id: 'a6', nombre: 'Camila Benítez',    sede: 'Sede Central',  cinturon: 'negro',    fecha: '2023-01-22', salon: 'Mar/Jue/Sáb', maestro: 'carlos.rodriguez' }
-]
-
-const ASISTENCIAS_DEFECTO = [
-  { alumnoId: 'a1', fecha: '2026-05-19', salon: 'Lun/Mié/Vie', estado: 'P', maestro: 'carlos.rodriguez' },
-  { alumnoId: 'a2', fecha: '2026-05-19', salon: 'Lun/Mié/Vie', estado: 'P', maestro: 'carlos.rodriguez' },
-  { alumnoId: 'a5', fecha: '2026-05-19', salon: 'Lun/Mié/Vie', estado: 'A', maestro: 'ana.gonzalez'     },
-  { alumnoId: 'a1', fecha: '2026-05-21', salon: 'Lun/Mié/Vie', estado: 'P', maestro: 'carlos.rodriguez' },
-  { alumnoId: 'a2', fecha: '2026-05-21', salon: 'Lun/Mié/Vie', estado: 'A', maestro: 'carlos.rodriguez' },
-  { alumnoId: 'a5', fecha: '2026-05-21', salon: 'Lun/Mié/Vie', estado: 'P', maestro: 'ana.gonzalez'     },
-  { alumnoId: 'a3', fecha: '2026-05-22', salon: 'Mar/Jue/Sáb', estado: 'P', maestro: 'marcela.lopez'    },
-  { alumnoId: 'a6', fecha: '2026-05-22', salon: 'Mar/Jue/Sáb', estado: 'P', maestro: 'carlos.rodriguez' }
-]
-
-let alumnos     = cargarDesdeStorage('alumnos',     ALUMNOS_DEFECTO)
-let asistencias = cargarDesdeStorage('asistencias', ASISTENCIAS_DEFECTO)
-
-let asistTemporal = {}
-let charts = {}
-
-/* ══════════════════════════════════════
-   PERSISTENCIA — localStorage
-══════════════════════════════════════ */
-function guardarEnLocalStorage() {
-  localStorage.setItem('alumnos',     JSON.stringify(alumnos))
-  localStorage.setItem('asistencias', JSON.stringify(asistencias))
-}
-
-/* ══════════════════════════════════════
-   EXPORTAR / IMPORTAR — ALUMNOS + ASISTENCIAS
-══════════════════════════════════════ */
-function exportarAlumnos(){
-  const payload = {
-    tipo: 'backup-alumnos',
-    fecha: new Date().toISOString(),
-    alumnos,
-    asistencias
-  }
-  descargarJSON(payload, `alumnos_asistencias_${new Date().toISOString().split('T')[0]}.json`)
-}
-
-function importarAlumnos(event){
-  const file = event.target.files[0]
-  if(!file) return
-  const reader = new FileReader()
-  reader.onload = (e) => {
-    try{
-      const data = JSON.parse(e.target.result)
-      if(!data || !Array.isArray(data.alumnos) || !Array.isArray(data.asistencias)){
-        alert('El archivo no tiene el formato esperado (debe incluir "alumnos" y "asistencias").')
-        return
-      }
-      const accion = confirm(
-        `Se encontraron ${data.alumnos.length} alumnos y ${data.asistencias.length} registros de asistencia.\n\n`+
-        `Aceptar = REEMPLAZAR los datos actuales por los del archivo.\n`+
-        `Cancelar = FUSIONAR (agregar lo nuevo sin borrar lo existente).`
-      )
-      if(accion){
-        alumnos = data.alumnos
-        asistencias = data.asistencias
-      } else {
-        const idsExistentes = new Set(alumnos.map(a=>a.id))
-        data.alumnos.forEach(a=>{ if(!idsExistentes.has(a.id)) alumnos.push(a) })
-        const claveAsist = a => `${a.alumnoId}|${a.fecha}|${a.salon}`
-        const existentesAsist = new Set(asistencias.map(claveAsist))
-        data.asistencias.forEach(a=>{ if(!existentesAsist.has(claveAsist(a))) asistencias.push(a) })
-      }
-      guardarEnLocalStorage()
-      renderTodo()
-      if(esAdmin) setTimeout(renderGraficos,50)
-      alert('Importación completada correctamente.')
-    }catch(err){
-      alert('No se pudo leer el archivo. Verificá que sea un JSON válido exportado desde esta misma app.')
-    }
-    event.target.value = ''
-  }
-  reader.readAsText(file)
-}
-
-/* ══════════════════════════════════════
-   EXPORTAR / IMPORTAR — MAESTROS
-══════════════════════════════════════ */
-function exportarMaestros(){
-  const payload = {
-    tipo: 'backup-maestros',
-    fecha: new Date().toISOString(),
-    maestros: MAESTROS
-  }
-  descargarJSON(payload, `maestros_${new Date().toISOString().split('T')[0]}.json`)
-}
-
-function importarMaestros(event){
-  const file = event.target.files[0]
-  if(!file) return
-  const reader = new FileReader()
-  reader.onload = (e) => {
-    try{
-      const data = JSON.parse(e.target.result)
-      if(!data || typeof data.maestros !== 'object' || Array.isArray(data.maestros)){
-        alert('El archivo no tiene el formato esperado (debe incluir "maestros").')
-        return
-      }
-      const accion = confirm(
-        `Se encontraron ${Object.keys(data.maestros).length} maestros en el archivo.\n\n`+
-        `Aceptar = REEMPLAZAR la lista actual por la del archivo.\n`+
-        `Cancelar = FUSIONAR (agregar/actualizar sin borrar los existentes).`
-      )
-      if(accion){
-        MAESTROS = data.maestros
-      } else {
-        Object.assign(MAESTROS, data.maestros)
-      }
-      renderMaestros()
-      alert('Importación completada correctamente.')
-    }catch(err){
-      alert('No se pudo leer el archivo. Verificá que sea un JSON válido exportado desde esta misma app.')
-    }
-    event.target.value = ''
-  }
-  reader.readAsText(file)
-}
-
-/* ══════════════════════════════════════
-   HELPER COMÚN DE DESCARGA
-══════════════════════════════════════ */
-function descargarJSON(objeto, nombreArchivo){
-  const blob = new Blob([JSON.stringify(objeto, null, 2)], {type:'application/json'})
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nombreArchivo
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
-}
-
-document.getElementById('asist-fecha').value = new Date().toISOString().split('T')[0]
-document.getElementById('al-fecha').value    = new Date().toISOString().split('T')[0]
-
-/* ══════════════════════════════════════
-   LOGIN / LOGOUT
-══════════════════════════════════════ */
-function togglePass(){
-  const i=document.getElementById('login-pass'), ic=document.getElementById('ojo-icon')
-  const oculto=i.type==='password'
-  i.type=oculto?'text':'password'
-  ic.className=oculto?'ti ti-eye-off':'ti ti-eye'
-}
-// Funciones de apertura y cierre del menú de acceso
-function abrirModalLogin() {
-  const modal = document.getElementById('modal-login-flotante');
-  modal.classList.add('visible');
-  setTimeout(() => document.getElementById('login-user').focus(), 200);
-}
-
-function cerrarModalLogin() {
-  const modal = document.getElementById('modal-login-flotante');
-  modal.classList.remove('visible');
-  document.getElementById('login-err').textContent = '';
-  // Esperamos a que termine la animación de salida antes de vaciar los campos
-  setTimeout(() => {
-    document.getElementById('login-user').value = '';
-    document.getElementById('login-pass').value = '';
-  }, 350);
-}
-
-function validarLogin(e){
-  if(e && e.preventDefault) e.preventDefault();
-  const user = (document.getElementById('login-user').value||'').trim().toLowerCase()
-  const pass = (document.getElementById('login-pass').value||'').trim()
-  const err  = document.getElementById('login-err')
-  if(!user||!pass){ err.textContent='Completá usuario y contraseña.'; return }
-
-  if(user===ADMIN.usuario && pass===ADMIN.pass){
-    usuarioActual = { usuario: ADMIN.usuario, nombre: ADMIN.nombre, rol: ADMIN.rol }
-    esAdmin = true
-    cerrarModalLogin()
-    mostrarBotonesApp()
-    iniciarApp()
-    return
-  }
-  const m = MAESTROS[user]
-  if(m && m.pass===pass){
-    usuarioActual = { usuario: user, nombre: m.nombre, rol: 'Maestro — '+m.sede }
-    esAdmin = false
-    cerrarModalLogin()
-    mostrarBotonesApp()
-    iniciarApp()
-    return
-  }
-  err.textContent = 'Usuario o contraseña incorrectos.'
-}
-
-function mostrarBotonesApp(){
-  document.getElementById('btn-acceso-menu').style.display = 'none';
-  document.getElementById('btn-salir-top').style.display   = 'inline-flex';
-  document.getElementById('btn-gestion-top').style.display = 'inline-flex';
-}
-
-function volverAGestion(){
-  cambiarPantalla('s-app');
-}
-
-function cerrarSesion(){
-  usuarioActual = null; esAdmin = false; asistTemporal = {};
-  // Ocultar pantalla app y volver al contenido público
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('visible'));
-  document.querySelector('.contenido').style.display='';
-  // Resetear botones topbar
-  document.getElementById('btn-acceso-menu').style.display = 'inline-flex';
-  document.getElementById('btn-salir-top').style.display = 'none';
-  document.getElementById('btn-gestion-top').style.display = 'none';
-  // Destruir gráficos
-  Object.values(charts).forEach(c => c.destroy());
-  charts = {};
-}
-
-/* ══════════════════════════════════════
-   INICIAR APP
-══════════════════════════════════════ */
-function iniciarApp(){
-  document.getElementById('tb-nombre').innerHTML=
-    usuarioActual.nombre+(esAdmin?'<span class="admin-badge">ADMIN</span>':'')
-  document.getElementById('tb-rol').textContent=usuarioActual.rol
-
-  // Construir tabs según rol
-  const tabsDef = esAdmin
-    ? [{id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
-       {id:'maestros', icon:'ti-user-shield',      label:'Maestros'},
-       {id:'alumnos',  icon:'ti-users',             label:'Alumnos'},
-       {id:'asistencia',icon:'ti-calendar-check',  label:'Asistencia'},
-       {id:'logros',   icon:'ti-trophy',            label:'Logros'}]
-    : [{id:'alumnos',  icon:'ti-users',             label:'Alumnos'},
-       {id:'asistencia',icon:'ti-calendar-check',  label:'Asistencia'},
-       {id:'logros',   icon:'ti-trophy',            label:'Logros'}]
-
-  document.getElementById('tabs-nav').innerHTML = tabsDef.map((t,i)=>
-    `<button class="tab${i===0?' activo':''}" onclick="irTab('${t.id}',this)">
-      <i class="ti ${t.icon}" aria-hidden="true"></i>${t.label}
-    </button>`
-  ).join('')
-
-  // Card agregar alumno: solo admin o maestro propio
-  document.getElementById('card-agregar-alumno').style.display='block'
-  // Filtros: admin ve todos, maestro solo su sede
-  document.getElementById('filtros-alumnos').style.display=esAdmin?'flex':'none'
-
-  cambiarPantalla('s-app')
-  // Ocultar contenido público
-  document.querySelector('.contenido').style.display='none'
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('visible'))
-  document.getElementById('tab-'+tabsDef[0].id).classList.add('visible')
-
-  renderTodo()
-  if(esAdmin) setTimeout(renderGraficos,100)
-}
-
-/* ══════════════════════════════════════
-   NAVEGACIÓN
-══════════════════════════════════════ */
-function cambiarPantalla(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('visible'))
-  document.getElementById(id).classList.add('visible')
-}
-
-function irTab(id,btn){
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('visible'))
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo'))
-  document.getElementById('tab-'+id).classList.add('visible')
-  btn.classList.add('activo')
-  if(id==='asistencia') renderAsistencia()
-  if(id==='logros')     renderLogros()
-  if(id==='dashboard')  { renderDashStats(); setTimeout(renderGraficos,50) }
-  if(id==='maestros')   renderMaestros()
-}
-
-function cerrarModal(id){ document.getElementById(id).classList.remove('visible') }
-
-/* ══════════════════════════════════════
-   HELPERS
-══════════════════════════════════════ */
-function ini(nombre){ return nombre.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase() }
-function clasesAlumno(id){ return asistencias.filter(a=>a.alumnoId===id&&a.estado==='P').length }
-function pctAlumno(id){
-  const t=asistencias.filter(a=>a.alumnoId===id).length
-  return t?Math.round((clasesAlumno(id)/t)*100):0
-}
-function rangoAlumno(cl){
-  if(cl>=200)return{label:'Ejemplo a seguir',bg:'#E6F1FB',color:'#0847'}
-  if(cl>=100)return{label:'Proximo Maestro',bg:'#E6F1FB',color:'#0C447C'}
-  if(cl>=50) return{label:'Guerrero',           bg:'#FAEEDA',color:'#633806'}
-  if(cl>=30) return{label:'Dedicado',           bg:'#EAF3DE',color:'#3B6D11'}
-  if(cl>=15) return{label:'Constante',          bg:'#fee2e2',color:'#991b1b'}
-  if(cl>=5)  return{label:'Primer paso',        bg:'#f0f0f0',color:'#444'}
-  return            {label:'Iniciando',          bg:'#f5f5f5',color:'#888'}
-}
-function cintaHTML(c){
-  const d=CINTURONES[c]||CINTURONES.blanco
-  return`<span class="cinta-badge" style="background:${d.bg};${d.border?'border:'+d.border+';':''}color:${d.text}">
-    <span class="cinta-dot" style="background:${d.bg};${c==='blanco'?'border:1px solid #ccc':''}"></span>${d.label}</span>`
-}
-function alumnosVisibles(){
-  return esAdmin ? alumnos : alumnos.filter(a=>a.maestro===usuarioActual.usuario)
-}
-
-/* ══════════════════════════════════════
-   RENDER GENERAL
-══════════════════════════════════════ */
-function renderTodo(){
-  renderStats()
-  renderTablaAlumnos()
-  renderAsistencia()
-  renderLogros()
-  if(esAdmin){ renderDashStats(); renderMaestros() }
-}
-
-/* ── Stats alumnos ── */
-function renderStats(){
-  const lista=alumnosVisibles()
-  const hoy=new Date().toISOString().split('T')[0]
-  const phoy=asistencias.filter(a=>a.fecha===hoy&&a.estado==='P').length
-  const tcl=asistencias.filter(a=>a.estado==='P').length
-  document.getElementById('stats-alumnos').innerHTML=`
-    <div class="stat-card"><div class="sc-label">Alumnos</div><div class="sc-valor">${lista.length}</div><div class="sc-sub">${esAdmin?'total escuela':'en tu sede'}</div></div>
-    <div class="stat-card"><div class="sc-label">Presentes hoy</div><div class="sc-valor">${phoy}</div><div class="sc-sub">${hoy}</div></div>
-    <div class="stat-card"><div class="sc-label">Clases totales</div><div class="sc-valor">${tcl}</div><div class="sc-sub">asistencias</div></div>
-  `
-}
-
-/* ── Dashboard stats (admin) ── */
-function renderDashStats(){
-  const sedes=['Carlos Paz','Malagueño','Tanti', 'Siquiman','Sede Bialet Masse', 'Sede La Falda']
-  const totalM=Object.keys(MAESTROS).length
-  document.getElementById('dash-stats').innerHTML=`
-    <div class="stat-card"><div class="sc-label">Total alumnos</div><div class="sc-valor">${alumnos.length}</div><div class="sc-sub">toda la escuela</div></div>
-    <div class="stat-card"><div class="sc-label">Maestros activos</div><div class="sc-valor">${totalM}</div><div class="sc-sub">${sedes.length} sedes</div></div>
-    <div class="stat-card"><div class="sc-label">Clases registradas</div><div class="sc-valor">${asistencias.filter(a=>a.estado==='P').length}</div><div class="sc-sub">asistencias</div></div>
-    <div class="stat-card"><div class="sc-label">Logros obtenidos</div><div class="sc-valor">${alumnos.reduce((s,a)=>s+LOGROS.filter(l=>clasesAlumno(a.id)>=l.clases).length,0)}</div><div class="sc-sub">en total</div></div>
-  `
-}
-
-/* ══════════════════════════════════════
-   GRÁFICOS (admin)
-══════════════════════════════════════ */
-function renderGraficos(){
-  const sedes=['Carlos Paz','Malagueño','Tanti', 'Siquiman','Bialet Masse', 'La Falda']
-  const cintNames=['blanco','amarillo','verde','azul','rojo','negro']
-  const cintColors=['#e0e0e0','#FFD700','#228B22','#00008B','#8B0000','#111']
-
-  // Alumnos por sede
-  if(charts['sedes']) charts['sedes'].destroy()
-  const ctxS=document.getElementById('chart-sedes')
-  if(ctxS) charts['sedes']=new Chart(ctxS,{
-    type:'bar',
-    data:{labels:sedes.map(s=>s.replace('Sede ','')),
-      datasets:[{data:sedes.map(s=>alumnos.filter(a=>a.sede===s).length),
-        backgroundColor:'#185FA5',borderRadius:6}]},
-    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}
-  })
-
-  // Cinturones
-  if(charts['cint']) charts['cint'].destroy()
-  const ctxC=document.getElementById('chart-cinturones')
-  const cintData=cintNames.map(c=>alumnos.filter(a=>a.cinturon===c).length)
-  if(ctxC&&cintData.some(v=>v>0)) charts['cint']=new Chart(ctxC,{
-    type:'doughnut',
-    data:{labels:cintNames.map(c=>CINTURONES[c].label),
-      datasets:[{data:cintData,backgroundColor:cintColors,borderWidth:2,borderColor:'#fff'}]},
-    options:{plugins:{legend:{position:'right',labels:{font:{size:11}}}}}
-  })
-
-  // Asistencia últimas fechas
-  if(charts['asist']) charts['asist'].destroy()
-  const fechas=[...new Set(asistencias.map(a=>a.fecha))].sort().slice(-7)
-  const ctxA=document.getElementById('chart-asist')
-  if(ctxA) charts['asist']=new Chart(ctxA,{
-    type:'line',
-    data:{labels:fechas.length?fechas:['Sin datos'],
-      datasets:[
-        {label:'Presentes',data:fechas.map(f=>asistencias.filter(a=>a.fecha===f&&a.estado==='P').length),borderColor:'#15803d',backgroundColor:'rgba(21,128,61,.1)',tension:.3,fill:true},
-        {label:'Ausentes', data:fechas.map(f=>asistencias.filter(a=>a.fecha===f&&a.estado==='A').length),borderColor:'#b91c1c',backgroundColor:'rgba(185,28,28,.07)',tension:.3,fill:true}
-      ]},
-    options:{plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}
-  })
-
-  // Rangos
-  if(charts['rangos']) charts['rangos'].destroy()
-  const rangosLabels=['Iniciando','Primer paso','Constante','Dedicado','Guerrero','Proximo Maestro', 'Ejemplo a seguir']
-  const rangosData=rangosLabels.map(r=>alumnos.filter(a=>rangoAlumno(clasesAlumno(a.id)).label===r).length)
-  const ctxR=document.getElementById('chart-rangos')
-  if(ctxR) charts['rangos']=new Chart(ctxR,{
-    type:'bar',
-    data:{labels:rangosLabels,
-      datasets:[{data:rangosData,backgroundColor:['#f0f0f0','#e5e7eb','#fee2e2','#dcfce7','#fef9c3','#E6F1FB'],borderRadius:6}]},
-    options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{stepSize:1}}}}
-  })
-}
-
-/* ══════════════════════════════════════
-   MAESTROS (admin)
-══════════════════════════════════════ */
-function agregarMaestro(){
-  const nombre=document.getElementById('m-nombre').value.trim()
-  const sede=document.getElementById('m-sede').value
-  const user=document.getElementById('m-user').value.trim().toLowerCase()
-  const pass=document.getElementById('m-pass').value.trim()
-  if(!nombre||!user||!pass){alert('Completá todos los campos.');return}
-  if(MAESTROS[user]||user===ADMIN.usuario){alert('Ese usuario ya existe.');return}
-  if(pass.length<4){alert('La contraseña debe tener al menos 4 caracteres.');return}
-  MAESTROS[user]={pass,nombre,sede}
-  document.getElementById('m-nombre').value=''
-  document.getElementById('m-user').value=''
-  document.getElementById('m-pass').value=''
-  renderMaestros()
-}
-
-function renderMaestros(){
-  const wrap=document.getElementById('tabla-maestros')
-  const lista=Object.entries(MAESTROS)
-  if(!lista.length){wrap.innerHTML='<div class="empty-state"><i class="ti ti-users" aria-hidden="true"></i>Sin maestros.</div>';return}
-  wrap.innerHTML=`<table>
-    <thead><tr><th>Maestro</th><th>Sede</th><th>Usuario</th><th>Alumnos</th><th></th></tr></thead>
-    <tbody>${lista.map(([u,m])=>{
-      const cant=alumnos.filter(a=>a.maestro===u).length
-      return`<tr>
-        <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar">${ini(m.nombre)}</div><strong>${m.nombre}</strong></div></td>
-        <td><span class="sede-pill">${m.sede}</span></td>
-        <td style="font-size:12px;color:var(--muted)">${u}</td>
-        <td style="font-weight:700">${cant}</td>
-        <td><div style="display:flex;gap:6px">
-          <button class="btn-edit" onclick="abrirEditMaestro('${u}')"><i class="ti ti-edit" aria-hidden="true"></i></button>
-          <button class="btn-rojo" onclick="eliminarMaestro('${u}')"><i class="ti ti-trash" aria-hidden="true"></i></button>
-        </div></td>
-      </tr>`
-    }).join('')}</tbody>
-  </table>`
-}
-
-function abrirEditMaestro(u){
-  const m=MAESTROS[u]
-  document.getElementById('medit-usuario').value=u
-  document.getElementById('medit-nombre').value=m.nombre
-  document.getElementById('medit-sede').value=m.sede
-  document.getElementById('medit-user').value=u
-  document.getElementById('medit-pass').value=m.pass
-  document.getElementById('modal-maestro-titulo').innerHTML=`<i class="ti ti-edit" style="margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Editar maestro`
-  document.getElementById('modal-maestro').classList.add('visible')
-}
-
-function guardarMaestro(){
-  const viejoU=document.getElementById('medit-usuario').value
-  const nombre=document.getElementById('medit-nombre').value.trim()
-  const sede=document.getElementById('medit-sede').value
-  const nuevoU=document.getElementById('medit-user').value.trim().toLowerCase()
-  const pass=document.getElementById('medit-pass').value.trim()
-  if(!nombre||!nuevoU||!pass){alert('Completá todos los campos.');return}
-  if(pass.length<4){alert('La contraseña debe tener al menos 4 caracteres.');return}
-  if(nuevoU!==viejoU){
-    if(MAESTROS[nuevoU]||nuevoU===ADMIN.usuario){alert('Ese usuario ya existe.');return}
-    delete MAESTROS[viejoU]
-    alumnos.forEach(a=>{ if(a.maestro===viejoU)a.maestro=nuevoU })
-    asistencias.forEach(a=>{ if(a.maestro===viejoU)a.maestro=nuevoU })
-  }
-  MAESTROS[nuevoU]={pass,nombre,sede}
-  cerrarModal('modal-maestro')
-  renderMaestros()
-}
-
-function eliminarMaestro(u){
-  if(!confirm(`¿Eliminar al maestro ${MAESTROS[u].nombre}?`))return
-  delete MAESTROS[u]
-  renderMaestros()
-  renderTablaAlumnos()
-}
-
-/* ══════════════════════════════════════
-   ALUMNOS
-══════════════════════════════════════ */
-function agregarAlumno(){
-  const nombre=document.getElementById('al-nombre').value.trim()
-  if(!nombre){alert('Ingresá el nombre del alumno.');return}
-  alumnos.push({
-    id:'a'+Date.now(), nombre,
-    sede:document.getElementById('al-sede').value,
-    cinturon:document.getElementById('al-cinturon').value,
-    fecha:document.getElementById('al-fecha').value,
-    salon:document.getElementById('al-salon').value,
-    maestro:usuarioActual.usuario
-  })
-  document.getElementById('al-nombre').value=''
-  guardarEnLocalStorage()
-  renderTodo()
-  if(esAdmin) setTimeout(renderGraficos,50)
-}
-
-function eliminarAlumno(id){
-  if(!confirm('¿Eliminar este alumno y sus asistencias?'))return
-  alumnos=alumnos.filter(a=>a.id!==id)
-  asistencias=asistencias.filter(a=>a.alumnoId!==id)
-  guardarEnLocalStorage()
-  renderTodo()
-  if(esAdmin) setTimeout(renderGraficos,50)
-}
-
-function abrirEdicion(id){
-  const a=alumnos.find(x=>x.id===id)
-  document.getElementById('edit-id').value=id
-  document.getElementById('edit-nombre').value=a.nombre
-  document.getElementById('edit-sede').value=a.sede
-  document.getElementById('edit-cinturon').value=a.cinturon
-  document.getElementById('edit-fecha').value=a.fecha||''
-  document.getElementById('edit-salon').value=a.salon
-  document.getElementById('modal-alumno').classList.add('visible')
-}
-
-function guardarEdicion(){
-  const id=document.getElementById('edit-id').value
-  const a=alumnos.find(x=>x.id===id)
-  a.nombre=document.getElementById('edit-nombre').value.trim()||a.nombre
-  a.sede=document.getElementById('edit-sede').value
-  a.cinturon=document.getElementById('edit-cinturon').value
-  a.fecha=document.getElementById('edit-fecha').value
-  a.salon=document.getElementById('edit-salon').value
-  cerrarModal('modal-alumno')
-  guardarEnLocalStorage()
-  renderTodo()
-}
-
-function renderTablaAlumnos(){
-  const filtroSede=document.getElementById('filtro-sede')?.value||''
-  const filtroSalon=document.getElementById('filtro-salon')?.value||''
-  let lista=alumnosVisibles()
-  if(filtroSede) lista=lista.filter(a=>a.sede===filtroSede)
-  if(filtroSalon) lista=lista.filter(a=>a.salon===filtroSalon)
-
-  const wrap=document.getElementById('tabla-alumnos')
-  document.getElementById('count-alumnos').textContent=lista.length+' alumno'+(lista.length!==1?'s':'')
-
-  if(!lista.length){wrap.innerHTML='<div class="empty-state"><i class="ti ti-users" aria-hidden="true"></i>Sin alumnos.</div>';return}
-
-  wrap.innerHTML=`<table>
-    <thead><tr><th>Alumno</th><th>Sede</th><th>Cinturón</th><th>Salón</th><th>Ingreso</th><th>Clases</th><th>Rango</th><th></th></tr></thead>
-    <tbody>${lista.map(a=>{
-      const cl=clasesAlumno(a.id), pct=pctAlumno(a.id), rango=rangoAlumno(cl)
-      return`<tr>
-        <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar">${ini(a.nombre)}</div><strong>${a.nombre}</strong></div></td>
-        <td><span class="sede-pill">${a.sede}</span></td>
-        <td>${cintaHTML(a.cinturon)}</td>
-        <td style="font-size:12px;color:var(--muted)">${a.salon}</td>
-        <td style="font-size:12px;color:var(--muted)">${a.fecha||'—'}</td>
-        <td><div style="font-weight:700">${cl}</div><div class="prog-bar"><div class="prog-fill" style="width:${Math.min(pct,100)}%"></div></div><div class="prog-label">${pct}%</div></td>
-        <td><span class="rango-pill" style="background:${rango.bg};color:${rango.color}">${rango.label}</span></td>
-        <td><div style="display:flex;gap:5px">
-          ${esAdmin?`<button class="btn-edit" onclick="abrirEdicion('${a.id}')"><i class="ti ti-edit" aria-hidden="true"></i></button>`:''}
-          <button class="btn-rojo" onclick="eliminarAlumno('${a.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button>
-        </div></td>
-      </tr>`
-    }).join('')}</tbody>
-  </table>`
-}
-
-/* ══════════════════════════════════════
-   ASISTENCIA
-══════════════════════════════════════ */
-function renderAsistencia(){
-  const salon=document.getElementById('asist-salon').value
-  const lista=alumnosVisibles().filter(a=>a.salon===salon)
-  const wrap=document.getElementById('lista-asistencia')
-  if(!lista.length){wrap.innerHTML='<div class="empty-state"><i class="ti ti-users" aria-hidden="true"></i>Sin alumnos en este salón.</div>';renderHistorial();return}
-  wrap.innerHTML=lista.map(a=>{
-    const est=asistTemporal[a.id]||null
-    return`<div class="asist-row">
-      <div class="asist-info">
-        <div class="avatar">${ini(a.nombre)}</div>
-        <div><div style="font-size:14px;font-weight:600">${a.nombre}</div><div style="font-size:12px;color:var(--muted)">${cintaHTML(a.cinturon)}</div></div>
-      </div>
-      <div class="asist-btns">
-        <button class="btn-p${est==='P'?' sel':''}" onclick="marcarAsist('${a.id}','P')" aria-label="Presente"><i class="ti ti-check" aria-hidden="true"></i></button>
-        <button class="btn-a${est==='A'?' sel':''}" onclick="marcarAsist('${a.id}','A')" aria-label="Ausente"><i class="ti ti-x" aria-hidden="true"></i></button>
-      </div>
-    </div>`
-  }).join('')
-  renderHistorial()
-}
-
-function marcarAsist(id,est){
-  if(asistTemporal[id]===est)delete asistTemporal[id]; else asistTemporal[id]=est
-  renderAsistencia()
-}
-
-function guardarAsistencia(){
-  const fecha=document.getElementById('asist-fecha').value
-  const salon=document.getElementById('asist-salon').value
-  if(!fecha){alert('Seleccioná una fecha.');return}
-  const ids=Object.keys(asistTemporal)
-  if(!ids.length){alert('Marcá al menos un alumno.');return}
-  ids.forEach(id=>{
-    const ex=asistencias.find(a=>a.alumnoId===id&&a.fecha===fecha&&a.salon===salon)
-    if(ex)ex.estado=asistTemporal[id]
-    else asistencias.push({alumnoId:id,fecha,salon,estado:asistTemporal[id],maestro:usuarioActual.usuario})
-  })
-  asistTemporal={}
-  guardarEnLocalStorage()
-  renderAsistencia(); renderTablaAlumnos(); renderLogros(); renderStats()
-  if(esAdmin){ renderDashStats(); setTimeout(renderGraficos,50) }
-  const al=document.getElementById('alerta-ok')
-  al.classList.add('visible'); setTimeout(()=>al.classList.remove('visible'),2500)
-}
-
-function renderHistorial(){
-  const salon=document.getElementById('asist-salon').value
-  const scope=esAdmin?asistencias:asistencias.filter(a=>alumnosVisibles().some(al=>al.id===a.alumnoId))
-  const fechas=[...new Set(scope.filter(a=>a.salon===salon).map(a=>a.fecha))].sort().reverse().slice(0,6)
-  const wrap=document.getElementById('historial-asist')
-  if(!fechas.length){wrap.innerHTML='<div class="empty-state"><i class="ti ti-calendar" aria-hidden="true"></i>Sin registros.</div>';return}
-  wrap.innerHTML=fechas.map(f=>{
-    const reg=asistencias.filter(a=>a.fecha===f&&a.salon===salon)
-    return`<div class="hist-fila">
-      <strong>${f}</strong>
-      <div style="display:flex;gap:14px">
-        <span style="color:#15803d"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i> ${reg.filter(a=>a.estado==='P').length} presentes</span>
-        <span style="color:#b91c1c"><i class="ti ti-x" style="font-size:13px" aria-hidden="true"></i> ${reg.filter(a=>a.estado==='A').length} ausentes</span>
-      </div>
-    </div>`
-  }).join('')
-}
-
-/* ══════════════════════════════════════
-   LOGROS
-══════════════════════════════════════ */
-function renderLogros(){
-  const filtro=document.getElementById('logros-salon').value
-  const lista=alumnosVisibles().filter(a=>!filtro||a.salon===filtro)
-  const wrap=document.getElementById('lista-logros')
-  if(!lista.length){wrap.innerHTML='<div class="empty-state"><i class="ti ti-trophy" aria-hidden="true"></i>Sin alumnos.</div>';return}
-  wrap.innerHTML=lista.map(a=>{
-    const cl=clasesAlumno(a.id),pct=pctAlumno(a.id),rango=rangoAlumno(cl)
-    const ok=LOGROS.filter(l=>cl>=l.clases).length
-    const sig=LOGROS.find(l=>cl<l.clases)
-    const ps=sig?Math.round((cl/sig.clases)*100):100
-    return`<div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div class="avatar" style="width:42px;height:42px;font-size:13px">${ini(a.nombre)}</div>
-          <div><div style="font-size:15px;font-weight:700">${a.nombre}</div><div style="font-size:12px;color:var(--muted);margin-top:3px">${cintaHTML(a.cinturon)} &nbsp;${a.salon}</div></div>
-        </div>
-        <span class="rango-pill" style="background:${rango.bg};color:${rango.color}">${rango.label}</span>
-      </div>
-      <div style="display:flex;gap:18px;font-size:13px;margin-bottom:14px;flex-wrap:wrap">
-        <span><strong>${cl}</strong> <span style="color:var(--muted)">clases</span></span>
-        <span><strong>${pct}%</strong> <span style="color:var(--muted)">asistencia</span></span>
-        <span><strong>${ok}/${LOGROS.length}</strong> <span style="color:var(--muted)">logros</span></span>
-      </div>
-      ${sig?`<div style="font-size:12px;color:var(--muted);margin-bottom:14px">Próximo logro: <strong style="color:#111">${sig.nombre}</strong> — faltan ${sig.clases-cl} clases<div class="prog-bar" style="margin-top:5px"><div class="prog-fill" style="width:${ps}%"></div></div></div>`
-           :`<div style="font-size:12px;color:#15803d;font-weight:700;margin-bottom:14px">¡Todos los logros obtenidos!</div>`}
-      <div>${LOGROS.map(l=>{const o=cl>=l.clases;return`<div class="logro-item">
-        <div class="logro-icono ${o?'ok':'no'}"><i class="ti ${l.icono}" aria-hidden="true"></i></div>
-        <div class="logro-texto"><div class="nombre">${l.nombre}</div><div class="desc">${l.desc}</div></div>
-        <span class="logro-estado ${o?'ok':'no'}">${o?'Obtenido':'Pendiente'}</span>
-      </div>`}).join('')}</div>
-    </div>`
-  }).join('')
-}
-
-
- function toggleMenu() {
-      document.getElementById('sidebar').classList.toggle('visible');
-      document.getElementById('overlay').classList.toggle('visible');
-      document.getElementById('btnHam').classList.toggle('abierto');
-    }
-
-    function cerrarMenu() {
-      document.getElementById('sidebar').classList.remove('visible');
-      document.getElementById('overlay').classList.remove('visible');
-      document.getElementById('btnHam').classList.remove('abierto');
-    }
-
-    function ir(idSeccion, nombreSeccion, boton) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
-      document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('activo'));
-
-      const seccion = document.getElementById(idSeccion);
-      seccion.classList.add('visible');
-      if(boton) boton.classList.add('activo');
-
-      // Reinicia la animación de stagger cada vez que se entra a la sección
-      seccion.classList.remove('anim-stagger');
-      void seccion.offsetWidth; // fuerza reflow para que el navegador "olvide" la animación anterior
-      seccion.classList.add('anim-stagger');
-
-      document.getElementById('topbarSeccion').innerText = nombreSeccion;
-      cerrarMenu();
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      item.classList.toggle('abierto');
-    }
-
-    /* ══════════════════════════════════════
-       HORARIOS — datos sede → salones → clases
-    ══════════════════════════════════════ */
-    const SEDES_HORARIOS = [
-      {
-        nombre: 'Carlos Paz', emoji: '🏛️', dias: 'Lun · Mié · Vie',
-        salones: [
-          { nombre: 'Las Ensenadas', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' },
-            { nivel:'Intermedios',     horario:'19:30 – 21:00' },
-            { nivel:'Avanzados',       horario:'21:00 – 22:30' }
-          ]},
-          { nombre: 'Las Malvinas', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
-          ]},
-          { nombre: 'Sol y Lago', clases: [
-            { nivel:'Infantil (5–10)', horario:'16:30 – 17:30' },
-            { nivel:'Principiantes',   horario:'17:30 – 19:00' }
-          ]},
-          { nombre: 'Los Algarrobos', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:30 – 18:30' },
-            { nivel:'Intermedios',     horario:'18:30 – 20:00' }
-          ]},
-          { nombre: 'Altos de San Pedro', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
-          ]},
-          { nombre: 'C.J. Edad Dorada', clases: [
-            { nivel:'Adultos / Tercera edad', horario:'10:00 – 11:30' }
-          ]}
-        ]
-      },
-      {
-        nombre: 'Malagueño', emoji: '🏢', dias: 'Lun · Mié · Vie',
-        salones: [
-          { nombre: 'Martin Ferreyra', clases: [
-            { nivel:'Infantil (5–10)', horario:'16:30 – 17:30' },
-            { nivel:'Principiantes',   horario:'17:30 – 19:00' },
-            { nivel:'Intermedios',     horario:'19:00 – 20:30' }
-          ]}
-        ]
-      },
-      {
-        nombre: 'Tanti', emoji: '🏫', dias: 'Mar · Jue · Sáb',
-        salones: [
-          { nombre: 'Parador Stadium', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
-          ]},
-          { nombre: 'Instituto San Jose', clases: [
-            { nivel:'Intermedios', horario:'18:00 – 19:30' },
-            { nivel:'Avanzados',   horario:'19:30 – 21:00' }
-          ]}
-        ]
-      },
-      {
-        nombre: 'Siquiman', emoji: '🏫', dias: 'Mar · Jue · Sáb',
-        salones: [
-          { nombre: 'Soum', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' },
-            { nivel:'Avanzados',       horario:'19:30 – 21:00' }
-          ]}
-        ]
-      },
-      {
-        nombre: 'La Falda', emoji: '🏫', dias: 'Mar · Jue · Sáb',
-        salones: [
-          { nombre: 'Atletico La Falda', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
-          ]},
-          { nombre: 'Centro de Jubilados', clases: [
-            { nivel:'Adultos / Tercera edad', horario:'19:30 – 21:00' }
-          ]}
-        ]
-      },
-      {
-        nombre: 'Bialet Masse', emoji: '⛳', dias: 'Sáb · Dom',
-        salones: [
-          { nombre: 'Bialet Masse', clases: [
-            { nivel:'Todas las edades', horario:'10:00 – 12:00' },
-            { nivel:'Competición',      horario:'15:00 – 17:00' }
-          ]}
-        ]
-      }
-    ];
-
-    function renderHorarios(){
-      const cont = document.getElementById('sede-grid');
-      if(!cont) return;
-      cont.innerHTML = SEDES_HORARIOS.map((sede, si) => `
-        <div class="sede-card" id="sede-card-${si}" style="animation-delay:${si * 0.08}s">
-          <button class="sede-toggle" onclick="toggleSede(${si})">
-            <div>
-              <div class="sede-nombre">${sede.emoji} ${sede.nombre}</div>
-              <div class="sede-sub">${sede.dias} · ${sede.salones.length} salón${sede.salones.length>1?'es':''}</div>
-            </div>
-            <i class="ti ti-chevron-down chev"></i>
-          </button>
-          <div class="sede-salones">
-            ${sede.salones.map((salon, sai) => `
-              <div class="salon-item" id="salon-item-${si}-${sai}">
-                <button class="salon-toggle" onclick="toggleSalon(${si},${sai})">
-                  <span>🥋 ${salon.nombre}<small>${salon.clases.length} clase${salon.clases.length>1?'s':''}</small></span>
-                  <i class="ti ti-chevron-down chev-s"></i>
-                </button>
-                <div class="salon-horarios">
-                  ${salon.clases.map(c => `
-                    <div class="fila"><span class="muted">${c.nivel}</span><span class="strong">${c.horario}</span></div>
-                  `).join('')}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleSede(idx){
-      document.getElementById(`sede-card-${idx}`).classList.toggle('abierta');
-    }
-
-    function toggleSalon(si, sai){
-      document.getElementById(`salon-item-${si}-${sai}`).classList.toggle('abierto');
-    }
-
-    function irALogin() {
-      abrirModalLogin();
-    }
-
-    /* ══════════════════════════════════════
-       INICIALIZACIÓN DEL CONTENIDO PÚBLICO
-    ══════════════════════════════════════ */
-    renderHorarios();
-
-  </script>
+  <script src="app.js"></script>
 
 </body>
 </html>
+
