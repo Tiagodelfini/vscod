@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Escuela Chuk hak san</title>
+  <title>Escuela Chul hak san</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
@@ -54,7 +54,7 @@
             <option value="Sede La Falda">La Falda</option>
           </select>
         </div>
-        <div><label class="fg-label">CinturÃ³n</label>
+        <div><label class="fg-label">Cinturones</label>
           <select class="fg-select" id="edit-cinturon">
             <option value="blanco">Blanco</option>
             <option value="puntaamarilla">Punta Amarilla</option>
@@ -70,7 +70,7 @@
           </select>
         </div>
         <div><label class="fg-label">Fecha ingreso</label><input class="fg-input" type="date" id="edit-fecha" /></div>
-        <div><label class="fg-label">SalÃ³n</label>
+        <div><label class="fg-label">Salones</label>
           <select class="fg-select" id="edit-salon">
 
              <option value="Las Ensenadas">Las Ensenadas</option>
@@ -106,7 +106,7 @@
         <div><label class="fg-label">Sede</label>
           <select class="fg-select" id="medit-sede">
             <option value="Sede C.P">Sede Carlos paz</option>
-            <option value="Sede MalagueÃ±o">Sede MalagueÃ±o</option>
+            <option value="Sede Malagueño">Sede Malagueño</option>
             <option value="Sede Tanti">Sede Tanti</option>
             <option value="Sede Siquiman">Sede Siquiman</option>
             <option value="Sede Bialet Masse">Sede Bialet Masse</option>
@@ -114,7 +114,7 @@
           </select>
         </div>
         <div><label class="fg-label">Usuario</label><input class="fg-input" type="text" id="medit-user" /></div>
-        <div><label class="fg-label">ContraseÃ±a</label><input class="fg-input" type="text" id="medit-pass" /></div>
+        <div><label class="fg-label">Contraseña</label><input class="fg-input" type="text" id="medit-pass" /></div>
       </div>
       <div class="modal-btns">
         <button class="btn-cancelar" onclick="cerrarModal('modal-maestro')">Cancelar</button>
@@ -126,8 +126,8 @@
   <div class="sidebar" id="sidebar">
     <div class="sidebar-head">
       <img src="assets/images/logo escuela.png" alt="Escudo Chul Hak San" class="logo-escudo">
-      <div class="s-titulo">Escuela de Taekwondo Chuk Hak San</div>
-      <div class="s-sub">Villa Carlos Paz / Tanti / Siquiman / MalagueÃ±o / Bialet Masse / La Falda </div>
+      <div class="s-titulo">Escuela de Taekwondo Chul Hak San</div>
+      <div class="s-sub">Villa Carlos Paz / Tanti / Siquiman / Malagueño / Bialet Masse / La Falda </div>
     </div>
     <div class="sidebar-menu">
       <button class="menu-item activo" onclick="ir('sedes','Nuestras Sedes',this)">
@@ -138,16 +138,16 @@
         <i class="ti ti-clock"></i> Horarios
         <i class="ti ti-chevron-right chevron"></i>
       </button>
-      <button class="menu-item" onclick="ir('examenes','ExÃ¡menes',this)">
-        <i class="ti ti-certificate"></i> ExÃ¡menes
+      <button class="menu-item" onclick="ir('examenes','Examenes',this)">
+        <i class="ti ti-certificate"></i> Examenes
         <i class="ti ti-chevron-right chevron"></i>
       </button>
       <button class="menu-item" onclick="ir('maestros','Nuestros Maestros',this)">
         <i class="ti ti-user"></i> Maestros
         <i class="ti ti-chevron-right chevron"></i>
       </button>
-      <button class="menu-item" onclick="ir('ubicacion','UbicaciÃ³n',this)">
-        <i class="ti ti-location"></i> UbicaciÃ³n
+      <button class="menu-item" onclick="ir('ubicacion','Ubicacion',this)">
+        <i class="ti ti-location"></i> Ubicacion
         <i class="ti ti-chevron-right chevron"></i>
       </button>
       <button class="menu-item" onclick="ir('tienda','Tienda Oficial',this)">
@@ -159,8 +159,8 @@
         <i class="ti ti-chevron-right chevron"></i>
       </button>
     </div>
-    <div class="sidebar-foot">Escuela de Taekwondo Â© 2026</div>
-    <div class="sidebar-foot">PÃ¡gina Creada por Tiago Delfini</div>
+    <div class="sidebar-foot">Escuela de Taekwondo © 2026</div>
+    <div class="sidebar-foot">Página Creada por Tiago Delfini</div>
   </div>
 
   <div class="topbar">
@@ -172,7 +172,7 @@
         <img src="assets/images/logo escuela.png" alt="Escudo Chul Hak San" class="logo-escudo">
         <div>
           <div class="nombre">CHUL HAK SAN</div>
-          <div class="sub">Villa Carlos Paz Â· CÃ³rdoba</div>
+          <div class="sub">Villa Carlos Paz · Cordoba</div>
         </div>
       </div>
     </div>
@@ -185,7 +185,7 @@
           <i class="ti ti-lock"></i> Acceder
         </button>
       <button id="btn-gestion-top" onclick="volverAGestion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
-          <i class="ti ti-layout-dashboard"></i> GestiÃ³n
+          <i class="ti ti-layout-dashboard"></i> Gestion
         </button>
       <button id="btn-salir-top" onclick="cerrarSesion()" style="display:none;background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px;">
           <i class="ti ti-logout"></i> Salir
@@ -198,13 +198,13 @@
     <div class="section visible" id="sedes">
       <div class="hero-banner">
         <div><h2>Nuestras Sedes</h2><p></p></div>
-        <span class="h-emoji">ðŸ›ï¸</span>
+        <span class="h-emoji">🏫</span>
       </div>
       <div class="grid4">
         <div class="card">
-          <div class="sede-icon">ðŸ›ï¸</div>
+          <div class="sede-icon">🏫</div>
           <div class="sede-nombre">Sedes Carlos Paz</div>
-          <div class="sede-dir">Av. San MartÃ­n 450<br>Villa Carlos Paz</div>
+          <div class="sede-dir">Av. San Martin 450<br>Villa Carlos Paz</div>
           <span class="badge">C.V Sol y Lago</span>
           <span class="badge">Las Ensenadas</span>
           <span class="badge">Las Malvinas</span>
@@ -214,35 +214,35 @@
 
         </div>
         <div class="card">
-          <div class="sede-icon">ðŸ¢</div>
-          <div class="sede-nombre">MalagueÃ±o</div>
-          <div class="sede-dir">Los Ãlamos 120<br>Barrio Norte</div>
+          <div class="sede-icon">🏫</div>
+          <div class="sede-nombre">Malagueño</div>
+          <div class="sede-dir">Los Álamos 120<br>Barrio Norte</div>
           <span class="badge">Club Marin Ferreyra</span>
         </div>
         <div class="card">
-          <div class="sede-icon">ðŸ«</div>
+          <div class="sede-icon">🏫</div>
           <div class="sede-nombre">Tanti</div>
           <div class="sede-dir">Urquiza 890<br>Villa del Lago</div>
           <span class="badge">Instituto San Jose</span>
           <span class="badge">Stadium Parador</span>
         </div>
         <div class="card">
-          <div class="sede-icon">ðŸ«</div>
+          <div class="sede-icon">🏫</div>
           <div class="sede-nombre">Siquiman</div>
           <div class="sede-dir">Urquiza 890<br>Villa del Lago</div>
           <span class="badge">Sum</span>
         </div>
         <div class="card">
-          <div class="sede-icon">ðŸ«</div>
+          <div class="sede-icon">🏫</div>
           <div class="sede-nombre">La Falda</div>
           <div class="sede-dir">Urquiza 890<br>Villa del Lago</div>
           <span class="badge">Club la falda</span>
           <span class="badge">Centro de Jubilados</span>
         </div>
         <div class="card">
-          <div class="sede-icon">ðŸ«</div>
+          <div class="sede-icon">🏫</div>
           <div class="sede-nombre">Bialet Masse</div>
-          <div class="sede-dir">Belgrano 33<br>CosquÃ­n</div>
+          <div class="sede-dir">Belgrano 33<br>Cosquin</div>
           <span class="badge">Club Bialet Masse</span>
         </div>
       </div>
@@ -250,20 +250,69 @@
 
     <div class="section" id="horarios">
       <div class="hero-banner">
-        <div><h2>Horarios</h2><p>TocÃ¡ tu sede para ver los salones y horarios disponibles</p></div>
-        <span class="h-emoji">â°</span>
+        <div><h2>Horarios</h2><p>Tocá tu sede para ver los salones y horarios disponibles</p></div>
+        <span class="h-emoji">⏰</span>
       </div>
-      <div class="sede-grid" id="sede-grid"></div>
+      <div class="grid2">
+        <div class="card-azul">
+          <div class="cabecera">🏛️ Carloz Paz <small>Lun · Mié · Vie</small></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="muted">Infantil (5–10)</span><span class="strong">17:00 – 18:00</span></div>
+            <div class="fila"><span class="muted">Principiantes</span><span class="strong">18:00 – 19:30</span></div>
+            <div class="fila"><span class="muted">Intermedios</span><span class="strong">19:30 – 21:00</span></div>
+            <div class="fila"><span class="muted">Avanzados</span><span class="strong">21:00 – 22:30</span></div>
+          </div>
+        </div>
+        <div class="card-azul">
+          <div class="cabecera">🏢 Malagueño <small>Lun · Mié · Vie</small></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="muted">Infantil (5–10)</span><span class="strong">16:30 – 17:30</span></div>
+            <div class="fila"><span class="muted">Principiantes</span><span class="strong">17:30 – 19:00</span></div>
+            <div class="fila"><span class="muted">Intermedios</span><span class="strong">19:00 – 20:30</span></div>
+          </div>
+        </div>
+        <div class="card-azul">
+          <div class="cabecera">🏫 Tanti <small>Mar · Jue · Sáb</small></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="muted">Infantil (5–10)</span><span class="strong">17:00 – 18:00</span></div>
+            <div class="fila"><span class="muted">Principiantes</span><span class="strong">18:00 – 19:30</span></div>
+            <div class="fila"><span class="muted">Avanzados</span><span class="strong">19:30 – 21:00</span></div>
+          </div>
+        </div>
+        <div class="card-azul">
+          <div class="cabecera">🏫 Siquiman <small>Mar · Jue · Sáb</small></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="muted">Infantil (5–10)</span><span class="strong">17:00 – 18:00</span></div>
+            <div class="fila"><span class="muted">Principiantes</span><span class="strong">18:00 – 19:30</span></div>
+            <div class="fila"><span class="muted">Avanzados</span><span class="strong">19:30 – 21:00</span></div>
+          </div>
+        </div>
+        <div class="card-azul">
+          <div class="cabecera">🏫 La Falda <small>Mar · Jue · Sáb</small></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="muted">Infantil (5–10)</span><span class="strong">17:00 – 18:00</span></div>
+            <div class="fila"><span class="muted">Principiantes</span><span class="strong">18:00 – 19:30</span></div>
+            <div class="fila"><span class="muted">Avanzados</span><span class="strong">19:30 – 21:00</span></div>
+          </div>
+        </div>
+        <div class="card-azul">
+          <div class="cabecera">⛳ Bialet Masse <small>Sáb · Dom</small></div>
+          <div class="cuerpo">
+            <div class="fila"><span class="muted">Todas las edades</span><span class="strong">10:00 – 12:00</span></div>
+            <div class="fila"><span class="muted">Competición</span><span class="strong">15:00 – 17:00</span></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="section" id="examenes">
       <div class="hero-banner">
-        <div><h2>ExÃ¡menes</h2><p>Calendario de exÃ¡menes y competencias 2026</p></div>
-        <span class="h-emoji">ðŸ¥‹</span>
+        <div><h2>Exámenes</h2><p>Calendario de exámenes y competencias 2026</p></div>
+        <span class="h-emoji">🧠</span>
       </div>
       <div class="grid3">
         <div class="card-azul">
-          <div class="cabecera">ðŸ¥‹ PrÃ³ximos exÃ¡menes <small>Sede Central â€” 2026</small></div>
+          <div class="cabecera">🧠 Próximos exámenes <small>Sede Central — 2026</small></div>
           <div class="cuerpo">
             <div class="fila"><span class="muted"><span class="dot-g" style="background:#FFD700"></span>Blanco â†’ PuntaAmarilla</span><span class="strong">14 Jun</span></div>
             <div class="fila"><span class="muted"><span class="dot-g" style="background:#ff8c00"></span>PuntaAmarilla â†’ Amarillo</span><span class="strong">14 Jun</span></div>
@@ -278,22 +327,22 @@
           </div>
         </div>
         <div class="card-azul">
-          <div class="cabecera">ðŸ“‹ Requisitos para rendir</div>
+          <div class="cabecera">🧠 Requisitos para rendir</div>
           <div class="cuerpo">
-            <div class="fila"><span class="muted">Meses de prÃ¡ctica</span><span class="strong">MÃ­n. 3</span></div>
-            <div class="fila"><span class="muted">Asistencia</span><span class="strong">MÃ­n. 80%</span></div>
+            <div class="fila"><span class="muted">Meses de práctica</span><span class="strong">Mín. 3</span></div>
+            <div class="fila"><span class="muted">Asistencia</span><span class="strong">Mín. 80%</span></div>
             <div class="fila"><span class="muted">Arancel</span><span class="strong">Consultar sede</span></div>
-            <div class="fila"><span class="muted">InscripciÃ³n</span><span class="strong">15 dÃ­as antes</span></div>
+            <div class="fila"><span class="muted">Inscripción</span><span class="strong">15 días antes</span></div>
             <div class="fila"><span class="muted">Uniforme</span><span class="strong">Dobok completo</span></div>
           </div>
         </div>
         <div class="card-azul">
-          <div class="cabecera">ðŸ† Competencias 2026</div>
+          <div class="cabecera">Las Competencias 2026</div>
           <div class="cuerpo">
             <div class="fila"><span class="muted">Interno anual</span><span class="strong">28 Jun</span></div>
-            <div class="fila"><span class="muted">Copa CÃ³rdoba</span><span class="strong">Ago 2026</span></div>
+            <div class="fila"><span class="muted">Copa Cordoba</span><span class="strong">Ago 2026</span></div>
             <div class="fila"><span class="muted">Nacional juvenil</span><span class="strong">Oct 2026</span></div>
-            <div class="fila"><span class="muted">Cierre de aÃ±o</span><span class="strong">Nov 2026</span></div>
+            <div class="fila"><span class="muted">Cierre de año</span><span class="strong">Nov 2026</span></div>
           </div>
         </div>
       </div>
@@ -301,14 +350,14 @@
 
     <div class="section" id="maestros">
       <div class="hero-banner">
-        <div><h2>Nuestros Maestros</h2><p>Instructores certificados por la FederaciÃ³n</p></div>
-        <span class="h-emoji">ðŸ‘¨â€ðŸ«</span>
+        <div><h2>Nuestros Maestros</h2><p>Instructores certificados por la Federacion</p></div>
+        <span class="h-emoji">🏫</span>
       </div>
       <div class="grid2">
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">AD</div>
-            <div><div class="m-nombre">Andres Di Bello</div><div class="m-sub">Carlos Paz Â· Negro 4Â° Dan</div></div>
+            <div><div class="m-nombre">Andres Di Bello</div><div class="m-sub">Carlos Paz · Negro 4° Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 10-0001</div>
@@ -319,80 +368,80 @@
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">VS</div>
-            <div><div class="m-nombre">Valentin Saez</div><div class="m-sub">Carlos paz / Tanti / La Falda Â· Negro 4Â° Dan</div></div>
+            <div><div class="m-nombre">Valentin Saez</div><div class="m-sub">Carlos paz / Tanti / La Falda · Negro 4to Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 20-0002</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Valentin@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> Lun Â· MiÃ© Â· Vie</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> Lun · Mi· Vie</div>
         </div>
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">SS</div>
-            <div><div class="m-nombre">Santiago Saez</div><div class="m-sub">Carlos paz/ Tanti / Siquiman Â· Negro 3Â° Dan</div></div>
+            <div><div class="m-nombre">Santiago Saez</div><div class="m-sub">Carlos paz/ Tanti / Siquiman · Negro 3er Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 30-0003</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Santiago@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> Mar Â· Jue Â· SÃ¡b</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> Mar · Jue · SÃ¡b</div>
         </div>
         <div class="maestro-card">
           <div class="maestro-top">
             <div class="avatar">ND</div>
-            <div><div class="m-nombre">Natalia Daris </div><div class="m-sub">Bialet Masse / Carlos Paz Â· Negro 2Â° Dan</div></div>
+            <div><div class="m-nombre">Natalia Daris </div><div class="m-sub">Bialet Masse / Carlos Paz · Negro 2do Dan</div></div>
           </div>
           <hr class="m-divider" />
           <div class="m-detalle"><i class="ti ti-phone"></i> +54 9 3541 40-0004</div>
           <div class="m-detalle"><i class="ti ti-mail"></i> Natalia@tkd.com.ar</div>
           <div class="m-detalle"><i class="ti ti-brand-whatsapp"></i> WhatsApp disponible</div>
-          <div class="m-detalle"><i class="ti ti-calendar"></i> SÃ¡b Â· Dom</div>
+          <div class="m-detalle"><i class="ti ti-calendar"></i> Sa. · Dom</div>
         </div>
       </div>
     </div>
 
     <div class="section" id="ubicacion">
       <div class="hero-banner">
-        <div><h2>UbicaciÃ³n</h2><p>EncontrÃ¡ el salÃ³n mÃ¡s cercano a vos</p></div>
+        <div><h2>Ubicacion</h2><p>Encontra el salon mas cercano a vos</p></div>
         <span class="h-emoji">ðŸ“</span>
       </div>
       <div class="grid2">
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ Las Ensenadas</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Las Ensenadas</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/KTPGXN8hEL8gKR9k8?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ C.V Sol y Lago</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>C.V Sol y Lago</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/vDbT9Yu9a8kyMtbN6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ Los Algarrobos</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Los Algarrobos</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/KCZbyAyb1cZDdssT9?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ Las Malvinas</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Las Malvinas</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/DFcujk31umxvDynV6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ Altos de San Pedro</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Altos de San Pedro</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/j8hx9LtAWyNXaqxM8?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -400,8 +449,8 @@
         </div>
 
          <div class="mapa-card">
-          <h3>ðŸ›ï¸ C.J Edad Dorada</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>C.J Edad Dorada</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/fBRDmLzZW7W1ELrS6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -409,15 +458,15 @@
         </div>
         
         <div class="mapa-card">
-          <h3>ðŸ¢ Martin Ferreyra</h3>
-          <div class="mapa-dir">Los Ãlamos 120, Barrio Norte, V. Carlos Paz</div>
+          <h3>Martin Ferreyra</h3>
+          <div class="mapa-dir">Los Ãlamos 120, Barrio Norte, V. Carlos Paz</div>
           <div class="mapa-dir">Referencia: esquina con Calle Los Pinos</div>
           <a class="map-link" href="https://maps.google.com" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>ðŸ« Stadium Parador</h3>
+          <h3>Stadium Parador</h3>
           <div class="mapa-dir">Urquiza 890, Villa del Lago, V. Carlos Paz</div>
           <div class="mapa-dir">Referencia: al lado del polideportivo municipal</div>
           <a class="map-link" href="https://maps.app.goo.gl/pwnXgYeeqAb8Jfag7?g_st=iwb" target="_blank">
@@ -425,25 +474,25 @@
           </a>
         </div>
         <div class="mapa-card">
-          <h3>â›³ Instituto San Jose</h3>
-          <div class="mapa-dir">Belgrano 33, CosquÃ­n, CÃ³rdoba</div>
-          <div class="mapa-dir">Referencia: a media cuadra del rÃ­o</div>
+          <h3>Instituto San Jose</h3>
+          <div class="mapa-dir">Belgrano 33, Cosquin, Cordoba</div>
+          <div class="mapa-dir">Referencia: a media cuadra del rio</div>
           <a class="map-link" href="https://maps.app.goo.gl/sMpJBP2pxP1wxVAt5?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
 
         <div class="mapa-card">
-          <h3>â›³ Sum</h3>
-          <div class="mapa-dir">Belgrano 33, CosquÃ­n, CÃ³rdoba</div>
-          <div class="mapa-dir">Referencia: a media cuadra del rÃ­o</div>
+          <h3>Sum</h3>
+          <div class="mapa-dir">Belgrano 33, Cosquin, Cordoba</div>
+          <div class="mapa-dir">Referencia: a media cuadra del rio</div>
           <a class="map-link" href="https://maps.app.goo.gl/PhYHDdaWBrdJW5iB7?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
           </a>
         </div>
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ Bialet Masse</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Bialet Masse</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/nvnAUkvhv48iCqLK7?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -451,8 +500,8 @@
         </div>
 
         <div class="mapa-card">
-          <h3>ðŸ›ï¸ Centro de Jubilados La Falda</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Centro de Jubilados La Falda</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/Fx7yrM7MQw62Z9zW9?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -460,8 +509,8 @@
         </div>
 
          <div class="mapa-card">
-          <h3>ðŸ›ï¸ Club Atletico La Falda</h3>
-          <div class="mapa-dir">Av. San MartÃ­n 450, Villa Carlos Paz, CÃ³rdoba</div>
+          <h3>Club Atletico La Falda</h3>
+          <div class="mapa-dir">Av. San Martin 450, Villa Carlos Paz, Cordoba</div>
           <div class="mapa-dir">Referencia: frente a la plaza principal</div>
           <a class="map-link" href="https://maps.app.goo.gl/pxWPQqBrRf5XZW5b6?g_st=iwb" target="_blank">
             <i class="ti ti-external-link"></i> Ver en Google Maps
@@ -474,7 +523,7 @@
     <div class="section" id="tienda">
       <div class="hero-banner">
         <div><h2>Tienda Oficial</h2><p>Equipamiento e indumentaria de la escuela Chul Hak San</p></div>
-        <span class="h-emoji">ðŸ›’</span>
+        <span class="h-emoji">Dobok</span>
       </div>
       <div class="tienda-grid">
         <div class="producto-card">
@@ -483,7 +532,7 @@
           <img src="assets/images/Dobok.png" alt="Dobok Oficial" class="tienda-img">
           <div class="producto-info">
             <h3>Dobok Oficial (Uniforme)</h3>
-            <p class="producto-desc">Uniforme obligatorio para clases y exÃ¡menes. Tela de alta resistencia.</p>
+            <p class="producto-desc">Uniforme obligatorio para clases y examenes. Tela de alta resistencia.</p>
             <div class="producto-pie">
               <span class="producto-precio">$45.000</span>
               <span class="producto-talle">Talles: 1 al 5</span>
@@ -495,8 +544,8 @@
           <div class="producto-info"></div>
           <img src="assets/images/guantesRojos.png" alt="" class="tienda-img">
           <div class="producto-info">
-            <h3>Protectores de PuÃ±o y Pie</h3>
-            <p class="producto-desc">Kit de protecciÃ³n obligatorio para la prÃ¡ctica de lucha (Sparring).</p>
+            <h3>Protectores de Puños y Pies</h3>
+            <p class="producto-desc">Kit de proteccion obligatorio para la practica de lucha (Sparring).</p>
             <div class="producto-pie">
               <span class="producto-precio">$38.000</span>
               <span class="producto-talle">S - M - L</span>
@@ -510,8 +559,8 @@
           <div class="producto-info"></div>
           <img src="assets/images/GuantesAzul.png" alt="" class="tienda-img">
           <div class="producto-info">
-            <h3>Protectores de PuÃ±o y Pie</h3>
-            <p class="producto-desc">Kit de protecciÃ³n obligatorio para la prÃ¡ctica de lucha (Sparring).</p>
+            <h3>Protectores de Puños y Pies</h3>
+            <p class="producto-desc">Kit de proteccion obligatorio para la practica de lucha (Sparring).</p>
             <div class="producto-pie">
               <span class="producto-precio">$38.000</span>
               <span class="producto-talle">S - M - L</span>
@@ -527,10 +576,10 @@
           <img src="assets/images/RemeraNegra.png" alt="" class="tienda-img">
           <div class="producto-info">
             <h3>Remera de Entrenamiento color Negro</h3>
-            <p class="producto-desc">Remera para los dÃ­as de calor y eventos especiales de la escuela.</p>
+            <p class="producto-desc">Remera para los di­as de calor y eventos especiales de la escuela.</p>
             <div class="producto-pie">
               <span class="producto-precio">$18.000</span>
-              <span class="producto-talle">NiÃ±os y Adultos</span>
+              <span class="producto-talle">Niños y Adultos</span>
             </div>
           </div>
         </div>
@@ -543,10 +592,10 @@
           <img src="assets/images/Remera.png" alt="" class="tienda-img">
           <div class="producto-info">
             <h3>Remera de Entrenamiento color Blanco</h3>
-            <p class="producto-desc">Remera para los dÃ­as de calor y eventos especiales de la escuela.</p>
+            <p class="producto-desc">Remera para los di­as de calor y eventos especiales de la escuela.</p>
             <div class="producto-pie">
               <span class="producto-precio">$18.000</span>
-              <span class="producto-talle">NiÃ±os y Adultos</span>
+              <span class="producto-talle">Niños y Adultos</span>
             </div>
           </div>
         </div>
@@ -556,13 +605,13 @@
     <div class="section" id="nosotros">
       <div class="hero-banner">
         <div><h2>Sobre Nosotros</h2><p>La escuela de Tawkwondo mas grande de todo el pais</p></div>
-        <span class="h-emoji">ðŸ†</span>
+        <span class="h-emoji">Nosotros</span>
       </div>
       <div class="card" style="font-size:15px; color:#444; line-height:1.8;">
         <p>Somos una escuela de Tawkwondo mas grande del pais, una que cuenta con un legado mas que longevo y una tradicion excelente.
           Nos enfocamos en la enseÃ±anza del arte marcial con una metodologia estructurada y progresiva que se adapta a todas las edades.
         </p>
-        <p style="margin-top:14px">Nuestros instructores son cinturones negros certificados por la FederaciÃ³n Chul Hak San, con experiencia en competencia nacional e internacional.</p>
+        <p style="margin-top:14px">Nuestros instructores son cinturones negros certificados por la Federacion Chul Hak San, con experiencia en competencia nacional e internacional.</p>
         
         <h3 style="font-size:15px; font-weight:700; color:#333; margin-top:22px; margin-bottom:6px">Grados de Cinturones</h3>
         <div class="cinturones">
@@ -583,26 +632,26 @@
         <div class="faq-contenedor">
           <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              Â¿A quÃ© edad se puede empezar a entrenar?
+              ¿A que edad se puede empezar a entrenar?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
-              <p>En nuestra escuela recibimos alumnos a partir de los 5 aÃ±os en las clases infantiles. No hay lÃ­mite de edad para los grupos de adultos.</p>
+              <p>En nuestra escuela recibimos alumnos a partir de los 5 aÃ±os en las clases infantiles. No hay li­mite de edad para los grupos de adultos.</p>
             </div>
           </div>
           <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              Â¿Necesito tener estado fÃ­sico previo?
+              ¿Necesito tener estado fi­sico previo?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
-              <p>Â¡Para nada! El estado fÃ­sico, la fuerza y la flexibilidad se van desarrollando clase a clase de forma progresiva.</p>
+              <p>¡Para nada! El estado fi­sico, la fuerza y la flexibilidad se van desarrollando clase a clase de forma progresiva.</p>
             </div>
           </div>
 
  <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              Â¿Como puedo asistir al el proximo examen?
+              ¿Como puedo asistir al el proximo examen?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
@@ -623,7 +672,7 @@
 
  <div class="faq-item">
             <button class="faq-pregunta" onclick="toggleFaq(this)">
-              Â¿Que beneficios tiene el practicar esta disiplina?
+              ¿Que beneficios tiene el practicar esta disiplina?
               <i class="ti ti-chevron-down"></i>
             </button>
             <div class="faq-respuesta">
@@ -641,10 +690,10 @@
     <div class="section" id="login">
       <div class="hero-banner">
         <div><h2>Acceso al Sistema</h2><p>Inicio de sesion para maestros</p></div>
-        <span class="h-emoji">ðŸ”</span>
+        <span class="h-emoji">Login</span>
       </div>
       <div class="card" style="max-width:400px; margin: 20px auto; padding: 24px; text-align:center">
-        <p style="font-size:14px;color:#666;margin-bottom:18px">UsÃ¡ el botÃ³n "Acceder" en la barra superior para iniciar sesiÃ³n.</p>
+        <p style="font-size:14px;color:#666;margin-bottom:18px">Usa el boton "Acceder" en la barra superior para iniciar sesion.</p>
         <button onclick="irALogin()" style="padding:12px 24px;background:#1a2a4a;color:white;border:none;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">
           <i class="ti ti-lock"></i> Abrir login
         </button>
@@ -732,14 +781,14 @@
           <div><label class="fg-label">Sede</label>
             <select class="fg-select" id="al-sede">
              <option value="Sede Carlos Paz ">Carlos Paz</option>
-                  <option value="Sede MalagueÃ±o">MalagueÃ±o</option>
+                  <option value="Sede MalagueÃ±o">Malagueño</option>
                   <option value="Sede Tanti">Tanti</option>
                   <option value="Sede Siquiman">Siquiman</option>
                   <option value="Sede Bialet Masse">Bialet Masse</option>
                   <option value="Sede La Falda">La Falda</option>
             </select>
           </div>
-          <div><label class="fg-label">CinturÃ³n actual</label>
+          <div><label class="fg-label">Cinturon actual</label>
             <select class="fg-select" id="al-cinturon">
               <option value="blanco">Blanco</option>
               <option value="punta amarilla">Punta amarilla</option>
@@ -755,7 +804,7 @@
             </select>
           </div>
           <div><label class="fg-label">Fecha de ingreso</label><input class="fg-input" type="date" id="al-fecha" /></div>
-          <div><label class="fg-label">SalÃ³n</label>
+          <div><label class="fg-label">Salones</label>
             <select class="fg-select" id="al-salon">
               <option value="Las Ensenadas">Las Ensenadas</option>
               <option value="S.V Las Malvinas">Las Malvinas</option>
@@ -825,9 +874,9 @@
         <div class="card-title"><i class="ti ti-calendar" aria-hidden="true"></i>Tomar asistencia</div>
         <div class="asist-controles">
           <div><label class="fg-label">Fecha</label><input class="fg-input" type="date" id="asist-fecha" style="width:160px" /></div>
-          <div><label class="fg-label">SalÃ³n</label>
+          <div><label class="fg-label">Salones</label>
             <select class="fg-select" id="asist-salon" onchange="renderAsistencia()" style="width:220px">
-              <option value="">Seleccionar salÃ³n</option>
+              <option value="">Seleccionar salon</option>
               <option value="Las Ensenadas">Las Ensenadas</option>
               <option value="S.V Las Malvinas">Las Malvinas</option>
               <option value="Sol y Lago">Sol y Lago</option>
@@ -859,7 +908,7 @@
     <!-- TAB: LOGROS -->
     <div class="tab-content" id="tab-logros">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
-        <label style="font-size:13px;color:var(--muted)">Filtrar por salÃ³n:</label>
+        <label style="font-size:13px;color:var(--muted)">Filtrar por salones:</label>
         <select class="fg-select" id="logros-salon" onchange="renderLogros()" style="width:220px">
           <option value="">Todos los salones</option>
           <option value="Las Ensenadas">Las Ensenadas</option>
