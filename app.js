@@ -201,7 +201,7 @@ function importarAlumnos(event){
 }
 
 /* ══════════════════════════════════════
-   EXPORTAR / IMPORTAR — MAESTROS
+EXPORTAR / IMPORTAR — MAESTROS
 ══════════════════════════════════════ */
 function exportarMaestros(){
   const payload = {
@@ -244,7 +244,7 @@ function importarMaestros(event){
 }
 
 /* ══════════════════════════════════════
-   HELPER COMÚN DE DESCARGA
+HELPER COMÚN DE DESCARGA
 ══════════════════════════════════════ */
 function descargarJSON(objeto, nombreArchivo){
   const blob = new Blob([JSON.stringify(objeto, null, 2)], {type:'application/json'})
@@ -262,7 +262,7 @@ document.getElementById('asist-fecha').value = new Date().toISOString().split('T
 document.getElementById('al-fecha').value    = new Date().toISOString().split('T')[0]
 
 /* ══════════════════════════════════════
-   LOGIN / LOGOUT
+LOGIN / LOGOUT
 ══════════════════════════════════════ */
 function togglePass(){
   const i=document.getElementById('login-pass'), ic=document.getElementById('ojo-icon')

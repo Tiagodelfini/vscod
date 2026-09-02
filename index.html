@@ -15,9 +15,9 @@
   <!-- Modal flotante de login -->
   <div id="modal-login-flotante" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px">
     <div class="login-card" style="background:white;border-radius:16px;padding:28px 24px;width:100%;max-width:360px;position:relative">
-      <button onclick="cerrarModalLogin()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#888">âœ•</button>
+      <button onclick="cerrarModalLogin()" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#888">Log</button>
       <div style="text-align:center;margin-bottom:18px">
-        <div style="font-size:36px">ðŸ¥‹</div>
+        <div style="font-size:36px">Login</div>
         <div style="font-size:16px;font-weight:700;color:#111;margin-top:6px">Acceso al Sistema</div>
         <div style="font-size:12px;color:#888;margin-top:3px">Solo para maestros registrados</div>
       </div>
@@ -26,9 +26,9 @@
         <input id="login-user" type="text" placeholder="tu.usuario" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:9px;font-size:14px;font-family:inherit;outline:none" />
       </div>
       <div style="margin-bottom:6px">
-        <label style="font-size:11px;color:#888;display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase">ContraseÃ±a</label>
+        <label style="font-size:11px;color:#888;display:block;margin-bottom:4px;font-weight:700;text-transform:uppercase">Contraseña</label>
         <div style="position:relative">
-          <input id="login-pass" type="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" style="width:100%;padding:10px 42px 10px 12px;border:1px solid #ddd;border-radius:9px;font-size:14px;font-family:inherit;outline:none" />
+          <input id="login-pass" type="password" placeholder="Contraseña" style="width:100%;padding:10px 42px 10px 12px;border:1px solid #ddd;border-radius:9px;font-size:14px;font-family:inherit;outline:none" />
           <button class="btn-ojo" onclick="togglePass()"><i id="ojo-icon" class="ti ti-eye"></i></button>
         </div>
       </div>
@@ -576,7 +576,7 @@
           <img src="assets/images/RemeraNegra.png" alt="" class="tienda-img">
           <div class="producto-info">
             <h3>Remera de Entrenamiento color Negro</h3>
-            <p class="producto-desc">Remera para los di­as de calor y eventos especiales de la escuela.</p>
+            <p class="producto-desc">Remera para los dias de calor y eventos especiales de la escuela.</p>
             <div class="producto-pie">
               <span class="producto-precio">$18.000</span>
               <span class="producto-talle">Niños y Adultos</span>
@@ -592,7 +592,7 @@
           <img src="assets/images/Remera.png" alt="" class="tienda-img">
           <div class="producto-info">
             <h3>Remera de Entrenamiento color Blanco</h3>
-            <p class="producto-desc">Remera para los di­as de calor y eventos especiales de la escuela.</p>
+            <p class="producto-desc">Remera para los dias de calor y eventos especiales de la escuela.</p>
             <div class="producto-pie">
               <span class="producto-precio">$18.000</span>
               <span class="producto-talle">Niños y Adultos</span>
@@ -686,7 +686,7 @@
 
 
     
-<!-- â•â• LOGIN â•â• -->
+<!-- LOGIN -->
     <div class="section" id="login">
       <div class="hero-banner">
         <div><h2>Acceso al Sistema</h2><p>Inicio de sesion para maestros</p></div>
@@ -702,15 +702,15 @@
   </div> 
 
 
-  <!-- â•â• APP â•â• -->
+  <!-- Contraseña -->
    <div class="screen" id="s-app">
     <div class="app-wrap">
        <div class="card" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:14px 20px">
          <div style="display:flex;align-items:center;gap:12px">
-           <span style="font-size:28px">ðŸ¥‹</span>
+           <span style="font-size:28px"></span>
            <div>
-            <div class="topbar-nombre" id="tb-nombre" style="font-size:15px;font-weight:700;color:#111">â€”<span class="admin-badge" id="tb-badge" style="display:none">ADMIN</span></div>
-            <div class="topbar-rol" id="tb-rol" style="font-size:12px;color:var(--muted)">â€”</div>
+            <div class="topbar-nombre" id="tb-nombre" style="font-size:15px;font-weight:700;color:#111"><span class="admin-badge" id="tb-badge" style="display:none">ADMIN</span></div>
+            <div class="topbar-rol" id="tb-rol" style="font-size:12px;color:var(--muted)"></div>
            </div>
          </div>
          <button class="btn-salir" onclick="cerrarSesion()" style="background:#f5f5f5;border:1px solid #ddd;color:#444;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Segoe UI',sans-serif">
@@ -725,10 +725,10 @@
       <div class="stats-row" id="dash-stats"></div>
       <div class="chart-grid">
         <div class="chart-card"><h3><i class="ti ti-chart-bar" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Alumnos por sede</h3><canvas id="chart-sedes" height="200"></canvas></div>
-        <div class="chart-card"><h3><i class="ti ti-chart-donut" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>DistribuciÃ³n de cinturones</h3><canvas id="chart-cinturones" height="200"></canvas></div>
+        <div class="chart-card"><h3><i class="ti ti-chart-donut" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Distribucion de cinturones</h3><canvas id="chart-cinturones" height="200"></canvas></div>
       </div>
       <div class="chart-grid">
-        <div class="chart-card"><h3><i class="ti ti-trending-up" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Asistencia Ãºltimas 7 fechas</h3><canvas id="chart-asist" height="180"></canvas></div>
+        <div class="chart-card"><h3><i class="ti ti-trending-up" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Asistencia ultimas 7 fechas</h3><canvas id="chart-asist" height="180"></canvas></div>
         <div class="chart-card"><h3><i class="ti ti-trophy" style="font-size:15px;margin-right:6px;color:var(--azul)" aria-hidden="true"></i>Alumnos por rango</h3><canvas id="chart-rangos" height="180"></canvas></div>
       </div>
       </div>
@@ -740,7 +740,7 @@
         <div class="card">
           <div class="card-title"><i class="ti ti-user-plus" aria-hidden="true"></i>Agregar maestro</div>
           <div class="form-grid">
-            <div><label class="fg-label">Nombre completo</label><input class="fg-input" type="text" id="m-nombre" placeholder="Ej: Laura GÃ³mez" /></div>
+            <div><label class="fg-label">Nombre completo</label><input class="fg-input" type="text" id="m-nombre" placeholder="Ej: Laura Gomez" /></div>
               <div><label class="fg-label">Sede</label>
                 <select class="fg-select" id="m-sede">
                   <option value="Sede Carlos Paz ">Carlos Paz</option>
@@ -753,7 +753,7 @@
                     </select>
                   </div>
                   <div><label class="fg-label">Usuario</label><input class="fg-input" type="text" id="m-user" placeholder="laura.gomez" /></div>
-                  <div><label class="fg-label">ContraseÃ±a</label><input class="fg-input" type="text" id="m-pass" placeholder="mÃ­nimo 4 caracteres" /></div></div>
+                  <div><label class="fg-label">ContraseÃ±a</label><input class="fg-input" type="text" id="m-pass" placeholder="minimo 4 caracteres" /></div></div>
                   <button class="btn-azul" onclick="agregarMaestro()"><i class="ti ti-plus" aria-hidden="true"></i>Agregar maestro</button>
         </div>
         <div class="card">
@@ -931,7 +931,7 @@
     </div>
 
     </div>
-  </div><!-- fin s-app -->
+  </div>
 
 
 
