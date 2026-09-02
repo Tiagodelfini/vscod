@@ -1,4 +1,4 @@
-// Extracted from index.html
+// Extraido del -> index.html
 function actualizarControlTema() {
   const oscuro = document.body.classList.contains('tema-oscuro')
   const boton = document.getElementById('btn-tema')
@@ -23,7 +23,7 @@ function iniciarTema() {
 }
 
 /* ══════════════════════════════════════
-   DATOS INICIALES
+DATOS INICIALES
 ══════════════════════════════════════ */
 const ADMIN = { usuario:'tiago.delfini', pass:'admin1111', nombre:'Tiago Delfini', rol:'Administrador General' }
 
@@ -54,27 +54,22 @@ const LOGROS = [
   { id:'l3', nombre:'Dedicado',           desc:'30 clases asistidas',  clases:30,  icono:'ti-star'   },
   { id:'l4', nombre:'Guerrero',           desc:'50 clases asistidas',  clases:50,  icono:'ti-sword'  },
   { id:'l5', nombre:'Proximo Maestro', desc:'100 clases asistidas', clases:100, icono:'ti-trophy' },
-   { id:'l5', nombre:'Ejemplo a seguir', desc:'200 clases asistidas', clases:200, icono:'ti-trophy' }
+  { id:'l5', nombre:'Ejemplo a seguir', desc:'200 clases asistidas', clases:200, icono:'ti-trophy' }
 ]
 
 /* ══════════════════════════════════════
-   ESTADO
+ESTADO
 ══════════════════════════════════════ */
 let usuarioActual = null
 let esAdmin = false
 
 /* ══════════════════════════════════════
-   CARGA INICIAL DESDE localStorage
-   — La clave debe existir Y ser un array
-     con al menos un elemento para ser
-     considerada válida. Cualquier otro
-     caso (ausente, null, corrupto, [])
-     cae al fallback de datos de prueba.
+CARGA INICIAL DESDE localStorage.
 ══════════════════════════════════════ */
 function cargarDesdeStorage(clave, fallback) {
   try {
     const raw = localStorage.getItem(clave)
-    if (raw === null) return fallback          // clave nunca guardada
+    if (raw === null) return fallback          // la clave no se guardó.
     const parsed = JSON.parse(raw)
     if (Array.isArray(parsed) && parsed.length > 0) return parsed  // ✅ dato válido
     return fallback                            // array vacío o valor inesperado
@@ -110,7 +105,7 @@ let asistTemporal = {}
 let charts = {}
 
 /* ══════════════════════════════════════
-   PERSISTENCIA — localStorage
+PERSISTENCIA — localStorage
 ══════════════════════════════════════ */
 function guardarEnLocalStorage() {
   localStorage.setItem('alumnos',     JSON.stringify(alumnos))
@@ -118,7 +113,7 @@ function guardarEnLocalStorage() {
 }
 
 /* ══════════════════════════════════════
-   EXPORTAR / IMPORTAR — ALUMNOS + ASISTENCIAS
+EXPORTAR / IMPORTAR — ALUMNOS + ASISTENCIAS
 ══════════════════════════════════════ */
 function exportarAlumnos(){
   const payload = {
@@ -249,7 +244,6 @@ function cerrarModalLogin() {
   const modal = document.getElementById('modal-login-flotante');
   modal.classList.remove('visible');
   document.getElementById('login-err').textContent = '';
-  // Esperamos a que termine la animación de salida antes de vaciar los campos
   setTimeout(() => {
     document.getElementById('login-user').value = '';
     document.getElementById('login-pass').value = '';
@@ -308,7 +302,7 @@ function cerrarSesion(){
 }
 
 /* ══════════════════════════════════════
-   INICIAR APP
+INICIAR APP
 ══════════════════════════════════════ */
 function iniciarApp(){
   document.getElementById('tb-nombre').innerHTML=
@@ -318,9 +312,9 @@ function iniciarApp(){
   // Construir tabs según rol
   const tabsDef = esAdmin
     ? [{id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
-       {id:'maestros', icon:'ti-user-shield',      label:'Maestros'},
+      {id:'maestros', icon:'ti-user-shield',      label:'Maestros'},
        {id:'alumnos',  icon:'ti-users',             label:'Alumnos'},
-       {id:'asistencia',icon:'ti-calendar-check',  label:'Asistencia'},
+        {id:'asistencia',icon:'ti-calendar-check',  label:'Asistencia'},
        {id:'logros',   icon:'ti-trophy',            label:'Logros'}]
     : [{id:'alumnos',  icon:'ti-users',             label:'Alumnos'},
        {id:'asistencia',icon:'ti-calendar-check',  label:'Asistencia'},
@@ -348,7 +342,7 @@ function iniciarApp(){
 }
 
 /* ══════════════════════════════════════
-   NAVEGACIÓN
+NAVEGACIÓN
 ══════════════════════════════════════ */
 function cambiarPantalla(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('visible'))
@@ -369,7 +363,7 @@ function irTab(id,btn){
 function cerrarModal(id){ document.getElementById(id).classList.remove('visible') }
 
 /* ══════════════════════════════════════
-   HELPERS
+HELPERS
 ══════════════════════════════════════ */
 function ini(nombre){ return nombre.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase() }
 function clasesAlumno(id){ return asistencias.filter(a=>a.alumnoId===id&&a.estado==='P').length }
@@ -396,7 +390,7 @@ function alumnosVisibles(){
 }
 
 /* ══════════════════════════════════════
-   RENDER GENERAL
+RENDER GENERAL
 ══════════════════════════════════════ */
 function renderTodo(){
   renderStats()
@@ -432,7 +426,7 @@ function renderDashStats(){
 }
 
 /* ══════════════════════════════════════
-   GRÁFICOS (admin)
+GRÁFICOS (admin)
 ══════════════════════════════════════ */
 function renderGraficos(){
   const sedes=['Carlos Paz','Malagueño','Tanti', 'Siquiman','Bialet Masse', 'La Falda']
@@ -489,7 +483,7 @@ function renderGraficos(){
 }
 
 /* ══════════════════════════════════════
-   MAESTROS (admin)
+MAESTROS (admin)
 ══════════════════════════════════════ */
 function agregarMaestro(){
   const nombre=document.getElementById('m-nombre').value.trim()
@@ -566,7 +560,7 @@ function eliminarMaestro(u){
 }
 
 /* ══════════════════════════════════════
-   ALUMNOS
+ALUMNOS
 ══════════════════════════════════════ */
 function agregarAlumno(){
   const nombre=document.getElementById('al-nombre').value.trim()
@@ -652,7 +646,7 @@ function renderTablaAlumnos(){
 }
 
 /* ══════════════════════════════════════
-   ASISTENCIA
+ASISTENCIA
 ══════════════════════════════════════ */
 function renderAsistencia(){
   const salon=document.getElementById('asist-salon').value
@@ -718,7 +712,7 @@ function renderHistorial(){
 }
 
 /* ══════════════════════════════════════
-   LOGROS
+LOGROS
 ══════════════════════════════════════ */
 function renderLogros(){
   const filtro=document.getElementById('logros-salon').value
@@ -744,7 +738,7 @@ function renderLogros(){
         <span><strong>${ok}/${LOGROS.length}</strong> <span style="color:var(--muted)">logros</span></span>
       </div>
       ${sig?`<div style="font-size:12px;color:var(--muted);margin-bottom:14px">Próximo logro: <strong style="color:#111">${sig.nombre}</strong> — faltan ${sig.clases-cl} clases<div class="prog-bar" style="margin-top:5px"><div class="prog-fill" style="width:${ps}%"></div></div></div>`
-           :`<div style="font-size:12px;color:#15803d;font-weight:700;margin-bottom:14px">¡Todos los logros obtenidos!</div>`}
+      :`<div style="font-size:12px;color:#15803d;font-weight:700;margin-bottom:14px">¡Todos los logros obtenidos!</div>`}
       <div>${LOGROS.map(l=>{const o=cl>=l.clases;return`<div class="logro-item">
         <div class="logro-icono ${o?'ok':'no'}"><i class="ti ${l.icono}" aria-hidden="true"></i></div>
         <div class="logro-texto"><div class="nombre">${l.nombre}</div><div class="desc">${l.desc}</div></div>
@@ -775,9 +769,9 @@ function renderLogros(){
       seccion.classList.add('visible');
       if(boton) boton.classList.add('activo');
 
-      // Reinicia la animación de stagger cada vez que se entra a la sección
+      //Reinicia la animacion de la seccion
       seccion.classList.remove('anim-stagger');
-      void seccion.offsetWidth; // fuerza reflow para que el navegador "olvide" la animación anterior
+      void seccion.offsetWidth; 
       seccion.classList.add('anim-stagger');
 
       document.getElementById('topbarSeccion').innerText = nombreSeccion;
@@ -790,36 +784,36 @@ function renderLogros(){
     }
 
     /* ══════════════════════════════════════
-       HORARIOS — datos sede → salones → clases
+    HORARIOS — datos sede → salones → clases
     ══════════════════════════════════════ */
     const SEDES_HORARIOS = [
       {
         nombre: 'Carlos Paz', emoji: '🏛️', dias: 'Lun · Mié · Vie',
         salones: [
           { nombre: 'Las Ensenadas', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' },
-            { nivel:'Intermedios',     horario:'19:30 – 21:00' },
-            { nivel:'Avanzados',       horario:'21:00 – 22:30' }
+            { nivel:'Infantil (5-10)', horario:'17:00 - 18:00' },
+            { nivel:'Principiantes',   horario:'18:00 - 19:30' },
+            { nivel:'Intermedios',     horario:'19:30 - 21:00' },
+            { nivel:'Avanzados',       horario:'21:00 - 22:30' }
           ]},
           { nombre: 'Las Malvinas', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
+            { nivel:'Infantil (5-10)', horario:'17:00 - 18:00' },
+            { nivel:'Principiantes',   horario:'18:00 - 19:30' }
           ]},
           { nombre: 'Sol y Lago', clases: [
-            { nivel:'Infantil (5–10)', horario:'16:30 – 17:30' },
-            { nivel:'Principiantes',   horario:'17:30 – 19:00' }
+            { nivel:'Infantil (5-10)', horario:'16:30 - 17:30' },
+            { nivel:'Principiantes',   horario:'17:30 - 19:00' }
           ]},
           { nombre: 'Los Algarrobos', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:30 – 18:30' },
-            { nivel:'Intermedios',     horario:'18:30 – 20:00' }
+            { nivel:'Infantil (5-10)', horario:'17:30 - 18:30' },
+            { nivel:'Intermedios',     horario:'18:30 - 20:00' }
           ]},
           { nombre: 'Altos de San Pedro', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
+            { nivel:'Infantil (5-10)', horario:'17:00 - 18:00' },
+            { nivel:'Principiantes',   horario:'18:00 - 19:30' }
           ]},
           { nombre: 'C.J. Edad Dorada', clases: [
-            { nivel:'Adultos / Tercera edad', horario:'10:00 – 11:30' }
+            { nivel:'Adultos / Tercera edad', horario:'10:00 - 11:30' }
           ]}
         ]
       },
@@ -827,9 +821,9 @@ function renderLogros(){
         nombre: 'Malagueño', emoji: '🏢', dias: 'Lun · Mié · Vie',
         salones: [
           { nombre: 'Martin Ferreyra', clases: [
-            { nivel:'Infantil (5–10)', horario:'16:30 – 17:30' },
-            { nivel:'Principiantes',   horario:'17:30 – 19:00' },
-            { nivel:'Intermedios',     horario:'19:00 – 20:30' }
+            { nivel:'Infantil (5-10)', horario:'16:30 - 17:30' },
+            { nivel:'Principiantes',   horario:'17:30 - 19:00' },
+            { nivel:'Intermedios',     horario:'19:00 - 20:30' }
           ]}
         ]
       },
@@ -837,12 +831,12 @@ function renderLogros(){
         nombre: 'Tanti', emoji: '🏫', dias: 'Mar · Jue · Sáb',
         salones: [
           { nombre: 'Parador Stadium', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
+            { nivel:'Infantil (5-10)', horario:'17:00 - 18:00' },
+            { nivel:'Principiantes',   horario:'18:00 - 19:30' }
           ]},
           { nombre: 'Instituto San Jose', clases: [
-            { nivel:'Intermedios', horario:'18:00 – 19:30' },
-            { nivel:'Avanzados',   horario:'19:30 – 21:00' }
+            { nivel:'Intermedios', horario:'18:00 - 19:30' },
+            { nivel:'Avanzados',   horario:'19:30 - 21:00' }
           ]}
         ]
       },
@@ -850,9 +844,9 @@ function renderLogros(){
         nombre: 'Siquiman', emoji: '🏫', dias: 'Mar · Jue · Sáb',
         salones: [
           { nombre: 'Soum', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' },
-            { nivel:'Avanzados',       horario:'19:30 – 21:00' }
+            { nivel:'Infantil (5-10)', horario:'17:00 - 18:00' },
+            { nivel:'Principiantes',   horario:'18:00 - 19:30' },
+            { nivel:'Avanzados',       horario:'19:30 - 21:00' }
           ]}
         ]
       },
@@ -860,11 +854,11 @@ function renderLogros(){
         nombre: 'La Falda', emoji: '🏫', dias: 'Mar · Jue · Sáb',
         salones: [
           { nombre: 'Atletico La Falda', clases: [
-            { nivel:'Infantil (5–10)', horario:'17:00 – 18:00' },
-            { nivel:'Principiantes',   horario:'18:00 – 19:30' }
+            { nivel:'Infantil (5-10)', horario:'17:00 - 18:00' },
+            { nivel:'Principiantes',   horario:'18:00 - 19:30' }
           ]},
           { nombre: 'Centro de Jubilados', clases: [
-            { nivel:'Adultos / Tercera edad', horario:'19:30 – 21:00' }
+            { nivel:'Adultos / Tercera edad', horario:'19:30 - 21:00' }
           ]}
         ]
       },
@@ -872,8 +866,8 @@ function renderLogros(){
         nombre: 'Bialet Masse', emoji: '⛳', dias: 'Sáb · Dom',
         salones: [
           { nombre: 'Bialet Masse', clases: [
-            { nivel:'Todas las edades', horario:'10:00 – 12:00' },
-            { nivel:'Competición',      horario:'15:00 – 17:00' }
+            { nivel:'Todas las edades', horario:'10:00 - 12:00' },
+            { nivel:'Competición',      horario:'15:00 - 17:00' }
           ]}
         ]
       }
@@ -923,7 +917,7 @@ function renderLogros(){
     }
 
     /* ══════════════════════════════════════
-       INICIALIZACIÓN DEL CONTENIDO PÚBLICO
+    Inicialización de contenido publico
     ══════════════════════════════════════ */
     iniciarTema();
     renderHorarios();
